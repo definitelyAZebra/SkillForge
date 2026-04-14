@@ -113,23 +113,6 @@ export interface SkillConfig {
   readonly branch: string;
   /** AoE pattern if applicable: "normal" | "circle" | "pyramid" | "line" | "five" | "pyramid_shift". */
   readonly pattern?: string;
-  /**
-   * Formula entries for Other_17 auto-generation.
-   * ~95% of skills use pure attribute scaling.
-   */
-  readonly formulas?: readonly FormulaEntry[];
-}
-
-/** A single stat formula entry for Other_17 auto-generation. */
-export interface FormulaEntry {
-  /** Stat key, e.g. "Slashing_Damage", "base_range". */
-  readonly stat: string;
-  /** Base value at skill level 0. */
-  readonly base: number;
-  /** Attribute scaling coefficients. */
-  readonly scaling?: readonly { readonly attr: string; readonly coeff: number }[];
-  /** Magic school for school-power scaling. */
-  readonly school?: string;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -163,20 +146,12 @@ const EntitySchema = z.object({
   handlers: z.array(EventHandlerSchema),
 });
 
-const FormulaEntrySchema = z.object({
-  stat: z.string(),
-  base: z.number(),
-  scaling: z.array(z.object({ attr: z.string(), coeff: z.number() })).optional(),
-  school: z.string().optional(),
-});
-
 const SkillConfigSchema = z.object({
   weaponType: z.string().optional(),
   skillClass: z.string(),
   targetMode: z.string(),
   branch: z.string(),
   pattern: z.string().optional(),
-  formulas: z.array(FormulaEntrySchema).optional(),
 });
 
 const SkillUnitSchema = z.object({

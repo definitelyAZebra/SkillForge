@@ -51,6 +51,23 @@ export interface HookDef {
 // ═══════════════════════════════════════════════════════════════
 
 export const HOOK_REGISTRY: readonly HookDef[] = [
+  // ── Universal: every non-skill kind has Create_0 ──
+  {
+    hook: "onCreate",
+    native: ["shell", "aoe", "impact", "target", "birth", "tile", "buff", "passive"],
+    dispatch: "event",
+    gmlEvents: {
+      shell: "Create_0",
+      aoe: "Create_0",
+      impact: "Create_0",
+      target: "Create_0",
+      birth: "Create_0",
+      tile: "Create_0",
+      buff: "Create_0",
+      passive: "Create_0",
+    },
+  },
+
   // ── Spell/Tile: core behavior hooks ──
   {
     hook: "onHit",

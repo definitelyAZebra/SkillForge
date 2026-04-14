@@ -1,0 +1,3335 @@
+[
+  {
+    "objectName": "o_skill_category_axe",
+    "displayName": "Axes",
+    "parentGroup": "weapon",
+    "branchSprite": 638,
+    "skillAchievement": "Axegrinder",
+    "nodes": [
+      {
+        "objectName": "o_skill_crippling_lunge_ico",
+        "assetId": 6380,
+        "varName": "_cripplingLunge",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Mutilating Lunge",
+          "zh": "先下手为强"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_ferocity",
+        "assetId": 6385,
+        "varName": "_ferocity",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Ferocity",
+          "zh": "悍斧"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_cut_through_ico",
+        "assetId": 6379,
+        "varName": "_cutThrough",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Cut Through",
+          "zh": "狠劈"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_show_no_mercy",
+        "assetId": 6390,
+        "varName": "_showNoMercy",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "No Mercy",
+          "zh": "痛下杀手"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_reprisal",
+        "assetId": 6387,
+        "varName": "_reprisal",
+        "x": 55,
+        "y": 128,
+        "displayName": {
+          "en": "Reprisal",
+          "zh": "血债血偿"
+        },
+        "prerequisites": [
+          "_cripplingLunge",
+          "_ferocity",
+          "_cutThrough",
+          "_showNoMercy"
+        ]
+      },
+      {
+        "objectName": "o_skill_massacre_ico",
+        "assetId": 6381,
+        "varName": "_massacre",
+        "x": 108,
+        "y": 128,
+        "displayName": {
+          "en": "Massacre",
+          "zh": "大开杀戒"
+        },
+        "prerequisites": [
+          "_cripplingLunge",
+          "_ferocity",
+          "_cutThrough",
+          "_showNoMercy"
+        ]
+      },
+      {
+        "objectName": "o_skill_execution_ico",
+        "assetId": 6382,
+        "varName": "_execution",
+        "x": 55,
+        "y": 201,
+        "displayName": {
+          "en": "Execution",
+          "zh": "斩首"
+        },
+        "prerequisites": [
+          "_reprisal"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_tormenting_swings",
+        "assetId": 6383,
+        "varName": "_tormentingSwings",
+        "x": 108,
+        "y": 201,
+        "displayName": {
+          "en": "Tormenting Swings",
+          "zh": "血刃"
+        },
+        "prerequisites": [
+          "_massacre"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_bows",
+    "displayName": "Bows",
+    "parentGroup": "weapon",
+    "branchSprite": 704,
+    "skillAchievement": "Arrowheads_Arrowheads_Arrowheads",
+    "nodes": [
+      {
+        "objectName": "o_skill_taking_aim_ico",
+        "assetId": 6427,
+        "varName": "_takingAim",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Taking Aim",
+          "zh": "瞄准"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_constant_training",
+        "assetId": 6437,
+        "varName": "_constantPractice",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Constant Practice",
+          "zh": "熟能生巧"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_thrift",
+        "assetId": 6439,
+        "varName": "_thrift",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Dexterity",
+          "zh": "远近兼攻"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_distracting_shot_ico",
+        "assetId": 6428,
+        "varName": "_distractingShot",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Distracting Shot",
+          "zh": "转移注意"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_weak_spots",
+        "assetId": 6440,
+        "varName": "_weakSpots",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Spot Weakness",
+          "zh": "直奔要害"
+        },
+        "prerequisites": [
+          "_takingAim"
+        ]
+      },
+      {
+        "objectName": "o_skill_pierce_through_missile_ico",
+        "assetId": 6433,
+        "varName": "_pierce",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Startling Volley",
+          "zh": "慑敌连发"
+        },
+        "prerequisites": [
+          "_constantPractice"
+        ]
+      },
+      {
+        "objectName": "o_skill_suppression_ico",
+        "assetId": 6430,
+        "varName": "_suppression",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Suppression",
+          "zh": "压制"
+        },
+        "prerequisites": [
+          "_thrift"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_anticipation",
+        "assetId": 6442,
+        "varName": "_anticipation",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Anticipation",
+          "zh": "先发制人"
+        },
+        "prerequisites": [
+          "_distractingShot"
+        ]
+      },
+      {
+        "objectName": "o_skill_long_range_shot_ico",
+        "assetId": 6429,
+        "varName": "_longRangeShot",
+        "x": 43,
+        "y": 167,
+        "displayName": {
+          "en": "Long Shot",
+          "zh": "远射"
+        },
+        "prerequisites": [
+          "_weakSpots",
+          "_pierce"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_precision",
+        "assetId": 6438,
+        "varName": "_precision",
+        "x": 81,
+        "y": 167,
+        "displayName": {
+          "en": "Precision",
+          "zh": "精准"
+        },
+        "prerequisites": [
+          "_pierce",
+          "_suppression"
+        ]
+      },
+      {
+        "objectName": "o_skill_hunters_mark_ico",
+        "assetId": 6435,
+        "varName": "_hunterMark",
+        "x": 119,
+        "y": 167,
+        "displayName": {
+          "en": "Hunter's Mark",
+          "zh": "猎人印记"
+        },
+        "prerequisites": [
+          "_suppression",
+          "_anticipation"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_control_shot",
+        "assetId": 6443,
+        "varName": "_controlShot",
+        "x": 43,
+        "y": 223,
+        "displayName": {
+          "en": "Shoot to Kill",
+          "zh": "射杀"
+        },
+        "prerequisites": [
+          "_longRangeShot"
+        ]
+      },
+      {
+        "objectName": "o_skill_headshot_ico",
+        "assetId": 6434,
+        "varName": "_headshot",
+        "x": 81,
+        "y": 223,
+        "displayName": {
+          "en": "Headshot",
+          "zh": "直取首级"
+        },
+        "prerequisites": [
+          "_precision"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_upper_hand",
+        "assetId": 6444,
+        "varName": "_upperHand",
+        "x": 119,
+        "y": 223,
+        "displayName": {
+          "en": "Upper Hand",
+          "zh": "占据上风"
+        },
+        "prerequisites": [
+          "_hunterMark"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_crossbows",
+    "displayName": "Crossbows",
+    "parentGroup": "weapon",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_dagger",
+    "displayName": "Daggers",
+    "parentGroup": "weapon",
+    "branchSprite": 571,
+    "skillAchievement": "Razor_Sharp_Daggers",
+    "nodes": [
+      {
+        "objectName": "o_pass_skill_quick_change",
+        "assetId": 6412,
+        "varName": "_quickChange",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Quick Hands",
+          "zh": "快手如风"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_double_jab_ico",
+        "assetId": 6406,
+        "varName": "_doubleJab",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Double Lunge",
+          "zh": "寒光有形"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_gaping_wound_ico",
+        "assetId": 6407,
+        "varName": "_gapingWound",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Gaping Wound",
+          "zh": "破伤"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_from_the_shadow",
+        "assetId": 6413,
+        "varName": "_fromShadow",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "From the Shadows",
+          "zh": "暗中奇袭"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_deadly_trick_ico",
+        "assetId": 6405,
+        "varName": "_deadlyTrick",
+        "x": 43,
+        "y": 128,
+        "displayName": {
+          "en": "Deadly Trick",
+          "zh": "斗转星移"
+        },
+        "prerequisites": [
+          "_quickChange",
+          "_doubleJab"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_weakening_jabs",
+        "assetId": 6416,
+        "varName": "_weakJabs",
+        "x": 81,
+        "y": 128,
+        "displayName": {
+          "en": "Weakening Jabs",
+          "zh": "虚弱猛刺"
+        },
+        "prerequisites": [
+          "_doubleJab",
+          "_gapingWound"
+        ]
+      },
+      {
+        "objectName": "o_skill_painful_stabs_ico",
+        "assetId": 6409,
+        "varName": "_painfulStabs",
+        "x": 119,
+        "y": 128,
+        "displayName": {
+          "en": "Painful Stabs",
+          "zh": "辣手利刃"
+        },
+        "prerequisites": [
+          "_gapingWound",
+          "_fromShadow"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_counterattack_mastery",
+        "assetId": 6414,
+        "varName": "_cAttackMastery",
+        "x": 24,
+        "y": 201,
+        "displayName": {
+          "en": "Counterattack Mastery",
+          "zh": "反击高手"
+        },
+        "prerequisites": [
+          "_deadlyTrick"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_dance_of_death",
+        "assetId": 6417,
+        "varName": "_danceDeath",
+        "x": 62,
+        "y": 201,
+        "displayName": {
+          "en": "Danse Macabre",
+          "zh": "死亡之舞"
+        },
+        "prerequisites": [
+          "_deadlyTrick"
+        ]
+      },
+      {
+        "objectName": "o_skill_coup_de_grace_ico",
+        "assetId": 6411,
+        "varName": "_coupGrace",
+        "x": 119,
+        "y": 201,
+        "displayName": {
+          "en": "Coup de Grace",
+          "zh": "恩赐解脱"
+        },
+        "prerequisites": [
+          "_weakJabs",
+          "_painfulStabs"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_greataxe",
+    "displayName": "Greataxes",
+    "parentGroup": "weapon",
+    "branchSprite": 483,
+    "skillAchievement": "Rest_in_Pieces",
+    "nodes": [
+      {
+        "objectName": "o_skill_wide_cut_ico",
+        "assetId": 6575,
+        "varName": "_wideCut",
+        "x": 43,
+        "y": 55,
+        "displayName": {
+          "en": "Hooking Chop",
+          "zh": "勾斧"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_shieldbreaker",
+        "assetId": 6585,
+        "varName": "_shieldBreaker",
+        "x": 81,
+        "y": 55,
+        "displayName": {
+          "en": "Shieldbreaker",
+          "zh": "破盾"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_dismember_ico",
+        "assetId": 6576,
+        "varName": "_dismember",
+        "x": 119,
+        "y": 55,
+        "displayName": {
+          "en": "Dismember",
+          "zh": "大卸八块"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_rampage_ico",
+        "assetId": 6580,
+        "varName": "_rampage",
+        "x": 24,
+        "y": 128,
+        "displayName": {
+          "en": "Rampage",
+          "zh": "运斤成风"
+        },
+        "prerequisites": [
+          "_wideCut",
+          "_shieldBreaker",
+          "_dismember"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_fatal_hit",
+        "assetId": 6588,
+        "varName": "_fatalHit",
+        "x": 62,
+        "y": 128,
+        "displayName": {
+          "en": "Fatal Strike",
+          "zh": "大斧如风"
+        },
+        "prerequisites": [
+          "_wideCut",
+          "_shieldBreaker",
+          "_dismember"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_finish_him",
+        "assetId": 6582,
+        "varName": "_finishHim",
+        "x": 100,
+        "y": 128,
+        "displayName": {
+          "en": "Finish 'Em!",
+          "zh": "了结"
+        },
+        "prerequisites": [
+          "_wideCut",
+          "_shieldBreaker",
+          "_dismember"
+        ]
+      },
+      {
+        "objectName": "o_skill_reign_in_blood_ico",
+        "assetId": 6579,
+        "varName": "_reignBlood",
+        "x": 138,
+        "y": 128,
+        "displayName": {
+          "en": "Reign in Blood",
+          "zh": "见血为快"
+        },
+        "prerequisites": [
+          "_wideCut",
+          "_shieldBreaker",
+          "_dismember"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_weapon_of_execution",
+        "assetId": 6587,
+        "varName": "_weaponExecution",
+        "x": 24,
+        "y": 201,
+        "displayName": {
+          "en": "Tool of Execution",
+          "zh": "刑斧"
+        },
+        "prerequisites": [
+          "_rampage"
+        ]
+      },
+      {
+        "objectName": "o_skill_killing_swing_ico",
+        "assetId": 6581,
+        "varName": "_killingSwing",
+        "x": 81,
+        "y": 201,
+        "displayName": {
+          "en": "Make Space",
+          "zh": "夺命"
+        },
+        "prerequisites": [
+          "_fatalHit",
+          "_finishHim"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_maim_and_kill",
+        "assetId": 6586,
+        "varName": "_maimKill",
+        "x": 138,
+        "y": 201,
+        "displayName": {
+          "en": "Maim and Kill",
+          "zh": "残虐"
+        },
+        "prerequisites": [
+          "_reignBlood"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_greatmauls",
+    "displayName": "Greatmauls",
+    "parentGroup": "weapon",
+    "branchSprite": 446,
+    "skillAchievement": "Total_Warhammer",
+    "nodes": [
+      {
+        "objectName": "o_pass_skill_blow_after_blow",
+        "assetId": 6570,
+        "varName": "_blowAfterBlow",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Keep Them Coming",
+          "zh": "穷追猛打"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_mighty_swing_ico",
+        "assetId": 6565,
+        "varName": "_mightySwing",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Mighty Swing",
+          "zh": "无坚不摧"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_unstoppable_force_ico",
+        "assetId": 6566,
+        "varName": "_unstoppableForce",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Unstoppable Force",
+          "zh": "所向披靡"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_balance_loss",
+        "assetId": 6571,
+        "varName": "_balanceLoss",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Unbalance",
+          "zh": "东倒西歪"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_mayhem_ico",
+        "assetId": 6568,
+        "varName": "_mayhem",
+        "x": 43,
+        "y": 128,
+        "displayName": {
+          "en": "Striker Stance",
+          "zh": "大杀四方"
+        },
+        "prerequisites": [
+          "_blowAfterBlow",
+          "_mightySwing",
+          "_unstoppableForce",
+          "_balanceLoss"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_bonebreaker",
+        "assetId": 6572,
+        "varName": "_boneBreaker",
+        "x": 81,
+        "y": 128,
+        "displayName": {
+          "en": "Bonebreaker",
+          "zh": "断骨"
+        },
+        "prerequisites": [
+          "_blowAfterBlow",
+          "_mightySwing",
+          "_unstoppableForce",
+          "_balanceLoss"
+        ]
+      },
+      {
+        "objectName": "o_skill_forceful_slam_ico",
+        "assetId": 6569,
+        "varName": "_forcefulSlam",
+        "x": 119,
+        "y": 128,
+        "displayName": {
+          "en": "Forceful Slam",
+          "zh": "震天撼地"
+        },
+        "prerequisites": [
+          "_blowAfterBlow",
+          "_mightySwing",
+          "_unstoppableForce",
+          "_balanceLoss"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_revel_in_battle",
+        "assetId": 6573,
+        "varName": "_revelBattle",
+        "x": 43,
+        "y": 201,
+        "displayName": {
+          "en": "Revel in Battle",
+          "zh": "喜武好战"
+        },
+        "prerequisites": [
+          "_mayhem"
+        ]
+      },
+      {
+        "objectName": "o_skill_skull_crusher_ico",
+        "assetId": 6567,
+        "varName": "_skullCrusher",
+        "x": 81,
+        "y": 201,
+        "displayName": {
+          "en": "Skull Crusher",
+          "zh": "劈头盖顶"
+        },
+        "prerequisites": [
+          "_boneBreaker"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_heavy_concussion",
+        "assetId": 6574,
+        "varName": "_heavyConcussion",
+        "x": 119,
+        "y": 201,
+        "displayName": {
+          "en": "Severe Concussion",
+          "zh": "晕头转向"
+        },
+        "prerequisites": [
+          "_forcefulSlam"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_greatsword",
+    "displayName": "Greatswords",
+    "parentGroup": "weapon",
+    "branchSprite": 290,
+    "skillAchievement": "There_Can_Be_Only_One",
+    "nodes": [
+      {
+        "objectName": "o_skill_feint_swing_ico",
+        "assetId": 6446,
+        "varName": "_feintSwing",
+        "x": 43,
+        "y": 55,
+        "displayName": {
+          "en": "Hewing Strike",
+          "zh": "断手"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_revanche",
+        "assetId": 6454,
+        "varName": "_revanche",
+        "x": 81,
+        "y": 55,
+        "displayName": {
+          "en": "Revanche",
+          "zh": "伺机以动"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_riposte_ico",
+        "assetId": 6448,
+        "varName": "_riposte",
+        "x": 119,
+        "y": 55,
+        "displayName": {
+          "en": "Parry",
+          "zh": "招架"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_recklessness",
+        "assetId": 6451,
+        "varName": "_recklessness",
+        "x": 24,
+        "y": 128,
+        "displayName": {
+          "en": "Recklessness",
+          "zh": "无所畏惧"
+        },
+        "prerequisites": [
+          "_feintSwing"
+        ]
+      },
+      {
+        "objectName": "o_skill_steel_feast_ico",
+        "assetId": 6447,
+        "varName": "_steelFeast",
+        "x": 62,
+        "y": 128,
+        "displayName": {
+          "en": "Feast of Steel",
+          "zh": "刀剑无情"
+        },
+        "prerequisites": [
+          "_revanche"
+        ]
+      },
+      {
+        "objectName": "o_skill_arc_cleave_ico",
+        "assetId": 6449,
+        "varName": "_arcCleave",
+        "x": 100,
+        "y": 128,
+        "displayName": {
+          "en": "Arc Cleave",
+          "zh": "猛扫"
+        },
+        "prerequisites": [
+          "_revanche"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_fight_to_death",
+        "assetId": 6452,
+        "varName": "_fightDeath",
+        "x": 138,
+        "y": 128,
+        "displayName": {
+          "en": "Fight to the Death",
+          "zh": "死战"
+        },
+        "prerequisites": [
+          "_riposte"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_taste_of_victory",
+        "assetId": 6453,
+        "varName": "_tasteVictory",
+        "x": 24,
+        "y": 201,
+        "displayName": {
+          "en": "Taste of Victory",
+          "zh": "一鼓作气"
+        },
+        "prerequisites": [
+          "_recklessness"
+        ]
+      },
+      {
+        "objectName": "o_skill_heroic_charge_ico",
+        "assetId": 6445,
+        "varName": "_heroicCharge",
+        "x": 81,
+        "y": 201,
+        "displayName": {
+          "en": "Heroic Charge",
+          "zh": "英勇冲锋"
+        },
+        "prerequisites": [
+          "_recklessness",
+          "_steelFeast",
+          "_arcCleave",
+          "_fightDeath"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_courage",
+        "assetId": 6450,
+        "varName": "_courage",
+        "x": 138,
+        "y": 201,
+        "displayName": {
+          "en": "Courage",
+          "zh": "胆气逼人"
+        },
+        "prerequisites": [
+          "_fightDeath"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_mace",
+    "displayName": "Maces",
+    "parentGroup": "weapon",
+    "branchSprite": 779,
+    "skillAchievement": "Get_Maced",
+    "nodes": [
+      {
+        "objectName": "o_skill_onslaught_ico",
+        "assetId": 6393,
+        "varName": "_onslaught",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Onslaught",
+          "zh": "猛攻"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_dazing_strikes",
+        "assetId": 6399,
+        "varName": "_dazingStrikes",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Dazing Strikes",
+          "zh": "眩晕重击"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_armor_break_ico",
+        "assetId": 6396,
+        "varName": "_armorBreak",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Armor Break",
+          "zh": "破甲"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_moment_of_weakness",
+        "assetId": 6400,
+        "varName": "_mow",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Moment of Weakness",
+          "zh": "趁虚而上"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_respite",
+        "assetId": 6402,
+        "varName": "_respite",
+        "x": 43,
+        "y": 128,
+        "displayName": {
+          "en": "Respite",
+          "zh": "喘息"
+        },
+        "prerequisites": [
+          "_onslaught",
+          "_dazingStrikes"
+        ]
+      },
+      {
+        "objectName": "o_skill_hammer_and_anvil_ico",
+        "assetId": 6397,
+        "varName": "_hammerAnvil",
+        "x": 119,
+        "y": 128,
+        "displayName": {
+          "en": "Hammer and Anvil",
+          "zh": "锤与铁砧"
+        },
+        "prerequisites": [
+          "_armorBreak",
+          "_mow"
+        ]
+      },
+      {
+        "objectName": "o_skill_knockout_ico",
+        "assetId": 6398,
+        "varName": "_knockout",
+        "x": 43,
+        "y": 201,
+        "displayName": {
+          "en": "Knock Out",
+          "zh": "狠锤"
+        },
+        "prerequisites": [
+          "_respite"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_concussion",
+        "assetId": 6404,
+        "varName": "_concussion",
+        "x": 119,
+        "y": 201,
+        "displayName": {
+          "en": "Concussion",
+          "zh": "当头一锤"
+        },
+        "prerequisites": [
+          "_hammerAnvil"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_polearms",
+    "displayName": "Polearms",
+    "parentGroup": "weapon",
+    "branchSprite": 1057,
+    "skillAchievement": "That's_The_Point",
+    "nodes": [
+      {
+        "objectName": "o_pass_skill_precise_hits",
+        "assetId": 6558,
+        "varName": "_preciseHits",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Precise Hits",
+          "zh": "精准一击"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_nail_down_ico",
+        "assetId": 6550,
+        "varName": "_nailDown",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Nail Down",
+          "zh": "尖矛"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_piercing_lunge_ico",
+        "assetId": 6551,
+        "varName": "_piercingLunge",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Impaling Lunge",
+          "zh": "突刺"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_no_retreat",
+        "assetId": 6563,
+        "varName": "_noRetreat",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "No Retreat",
+          "zh": "绝不后退"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_pikemans_stance_ico",
+        "assetId": 6554,
+        "varName": "_pikemanStance",
+        "x": 24,
+        "y": 128,
+        "displayName": {
+          "en": "Pikeman Stance",
+          "zh": "枪兵站姿"
+        },
+        "prerequisites": [
+          "_preciseHits"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_wounding_spearhead",
+        "assetId": 6564,
+        "varName": "_woundingSpearHead",
+        "x": 81,
+        "y": 128,
+        "displayName": {
+          "en": "Wounding Spearhead",
+          "zh": "枪锐矛利"
+        },
+        "prerequisites": [
+          "_nailDown",
+          "_piercingLunge"
+        ]
+      },
+      {
+        "objectName": "o_skill_intransigence_ico",
+        "assetId": 6553,
+        "varName": "_intransigence",
+        "x": 138,
+        "y": 128,
+        "displayName": {
+          "en": "Determination",
+          "zh": "寸土必争"
+        },
+        "prerequisites": [
+          "_noRetreat"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_one_at_a_time",
+        "assetId": 6560,
+        "varName": "_oneTime",
+        "x": 24,
+        "y": 201,
+        "displayName": {
+          "en": "One at a Time!",
+          "zh": "逐个击破"
+        },
+        "prerequisites": [
+          "_pikemanStance"
+        ]
+      },
+      {
+        "objectName": "o_skill_regroup_ico",
+        "assetId": 6552,
+        "varName": "_regroup",
+        "x": 81,
+        "y": 201,
+        "displayName": {
+          "en": "Regroup",
+          "zh": "应变"
+        },
+        "prerequisites": [
+          "_pikemanStance",
+          "_woundingSpearHead",
+          "_intransigence"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_stay_out",
+        "assetId": 6555,
+        "varName": "_stayOut",
+        "x": 138,
+        "y": 201,
+        "displayName": {
+          "en": "Stay Back!",
+          "zh": "不要过来！"
+        },
+        "prerequisites": [
+          "_intransigence"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_shields",
+    "displayName": "Shields",
+    "parentGroup": "weapon",
+    "branchSprite": 846,
+    "skillAchievement": "Duck_and_Cover",
+    "nodes": [
+      {
+        "objectName": "o_skill_raise_shield_ico",
+        "assetId": 6455,
+        "varName": "_raiseShield",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Raise Shield",
+          "zh": "举盾"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_ultimate_resilience",
+        "assetId": 6463,
+        "varName": "_ultResilience",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Embodiment of Resilience",
+          "zh": "顽抗"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_breakthrough_ico",
+        "assetId": 6459,
+        "varName": "_breakThrough",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Breakthrough",
+          "zh": "突围"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_moment_of_retribution",
+        "assetId": 6460,
+        "varName": "_mor",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Moment of Retribution",
+          "zh": "以牙还牙"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_last_bastion",
+        "assetId": 6462,
+        "varName": "_lastBastion",
+        "x": 43,
+        "y": 128,
+        "displayName": {
+          "en": "Last Bastion",
+          "zh": "鱼死网破"
+        },
+        "prerequisites": [
+          "_raiseShield",
+          "_ultResilience"
+        ]
+      },
+      {
+        "objectName": "o_skill_ram_ico",
+        "assetId": 6456,
+        "varName": "_ram",
+        "x": 100,
+        "y": 128,
+        "displayName": {
+          "en": "Shield Bash",
+          "zh": "盾击"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_defensive_stance_ico",
+        "assetId": 6458,
+        "varName": "_defStance",
+        "x": 43,
+        "y": 201,
+        "displayName": {
+          "en": "Hold the Line!",
+          "zh": "寸步不让！"
+        },
+        "prerequisites": [
+          "_lastBastion"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_surprise_onrush",
+        "assetId": 6461,
+        "varName": "_surpriseOnRush",
+        "x": 100,
+        "y": 201,
+        "displayName": {
+          "en": "Retaliation",
+          "zh": "盾牌反击"
+        },
+        "prerequisites": [
+          "_ram"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_staves",
+    "displayName": "Staves",
+    "parentGroup": "weapon",
+    "branchSprite": 904,
+    "skillAchievement": "Long_End_of_the_Stick",
+    "nodes": [
+      {
+        "objectName": "o_pass_skill_destabilizing_hits",
+        "assetId": 6423,
+        "varName": "_destabilizingHits",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Destabilizing Hits",
+          "zh": "踉跄杖"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_hail_of_blows_ico",
+        "assetId": 6418,
+        "varName": "_hailBlows",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Hail of Blows",
+          "zh": "乱杖"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_step_aside_ico",
+        "assetId": 6419,
+        "varName": "_stepAside",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Step Aside!",
+          "zh": "让开！"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_battle_trance",
+        "assetId": 6426,
+        "varName": "_battleTrance",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Battle Trance",
+          "zh": "与杖同在"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_now_or_never",
+        "assetId": 6424,
+        "varName": "_nowNever",
+        "x": 24,
+        "y": 128,
+        "displayName": {
+          "en": "Now or Never",
+          "zh": "机不可失"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_unwavering_stance_ico",
+        "assetId": 6420,
+        "varName": "_stance",
+        "x": 81,
+        "y": 128,
+        "displayName": {
+          "en": "Unwavering Stance",
+          "zh": "不动不摇"
+        },
+        "prerequisites": [
+          "_hailBlows",
+          "_stepAside"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_triumph",
+        "assetId": 6425,
+        "varName": "_triumph",
+        "x": 138,
+        "y": 128,
+        "displayName": {
+          "en": "Triumph",
+          "zh": "胜利"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_peacemaker_ico",
+        "assetId": 6422,
+        "varName": "_peacemaker",
+        "x": 81,
+        "y": 201,
+        "displayName": {
+          "en": "Peacemaker",
+          "zh": "和为贵"
+        },
+        "prerequisites": []
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_sword",
+    "displayName": "Swords",
+    "parentGroup": "weapon",
+    "branchSprite": 230,
+    "skillAchievement": "Steel_For_Humans",
+    "nodes": [
+      {
+        "objectName": "o_skill_cleave_ico",
+        "assetId": 6369,
+        "varName": "_cleave",
+        "x": 31,
+        "y": 55,
+        "displayName": {
+          "en": "Cleaving Strike",
+          "zh": "横扫"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_care_blade",
+        "assetId": 6374,
+        "varName": "_careBlade",
+        "x": 81,
+        "y": 55,
+        "displayName": {
+          "en": "Blade Maintenance",
+          "zh": "爱刀如命"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_keeping_distance_ico",
+        "assetId": 6370,
+        "varName": "_keepDistance",
+        "x": 131,
+        "y": 55,
+        "displayName": {
+          "en": "Keeping Distance",
+          "zh": "保持距离"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_gloat",
+        "assetId": 6375,
+        "varName": "_gloat",
+        "x": 31,
+        "y": 128,
+        "displayName": {
+          "en": "Gloat",
+          "zh": "扬刀立威"
+        },
+        "prerequisites": [
+          "_cleave"
+        ]
+      },
+      {
+        "objectName": "o_skill_fencer_stance_ico",
+        "assetId": 6372,
+        "varName": "_fencerStance",
+        "x": 81,
+        "y": 128,
+        "displayName": {
+          "en": "Fencer Stance",
+          "zh": "刀剑站姿"
+        },
+        "prerequisites": [
+          "_careBlade"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_stamina_training",
+        "assetId": 6376,
+        "varName": "_staminaTraining",
+        "x": 131,
+        "y": 128,
+        "displayName": {
+          "en": "Steady Tempo",
+          "zh": "从容不迫"
+        },
+        "prerequisites": [
+          "_keepDistance"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_sharpened_edge",
+        "assetId": 6377,
+        "varName": "_sharpenedEdge",
+        "x": 56,
+        "y": 201,
+        "displayName": {
+          "en": "Honed Edge",
+          "zh": "削铁如泥"
+        },
+        "prerequisites": [
+          "_gloat",
+          "_fencerStance"
+        ]
+      },
+      {
+        "objectName": "o_skill_advance_ico",
+        "assetId": 6371,
+        "varName": "_advance",
+        "x": 107,
+        "y": 201,
+        "displayName": {
+          "en": "Onrush",
+          "zh": "冲前一击"
+        },
+        "prerequisites": [
+          "_fencerStance",
+          "_staminaTraining"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_wands",
+    "displayName": "Wands",
+    "parentGroup": "weapon",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_arcanistics",
+    "displayName": "Arcanistics",
+    "parentGroup": "magic",
+    "branchSprite": 763,
+    "skillAchievement": "Thinking_With_Portals",
+    "nodes": [
+      {
+        "objectName": "o_skill_wormhole_ico",
+        "assetId": 4158,
+        "varName": "_wormhole",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Wormhole",
+          "zh": "虫洞"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_planar_exchange_ico",
+        "assetId": 1107,
+        "varName": "_planarExchange",
+        "x": 81,
+        "y": 55,
+        "displayName": {
+          "en": "Dimensional Shift",
+          "zh": "维度错换"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_arcane_might",
+        "assetId": 2054,
+        "varName": "_arcaneMight",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Arcane Might",
+          "zh": "奥秘之力"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_temporal_echo",
+        "assetId": 2893,
+        "varName": "_temporalEcho",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Time Echo",
+          "zh": "时间回响"
+        },
+        "prerequisites": [
+          "_wormhole"
+        ]
+      },
+      {
+        "objectName": "o_skill_schism_ico",
+        "assetId": 6057,
+        "varName": "_schism",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Schism",
+          "zh": "裂隙"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_spatial_anchors",
+        "assetId": 898,
+        "varName": "_spatialAnchors",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Transcendental Anchoring",
+          "zh": "超验锚定"
+        },
+        "prerequisites": [
+          "_planarExchange"
+        ]
+      },
+      {
+        "objectName": "o_skill_aether_shield_ico",
+        "assetId": 313,
+        "varName": "_aetherShield",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Aether Shield",
+          "zh": "以太结界"
+        },
+        "prerequisites": [
+          "_planarExchange",
+          "_arcaneMight"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_astral_tides",
+        "assetId": 642,
+        "varName": "_astralTides",
+        "x": 43,
+        "y": 167,
+        "displayName": {
+          "en": "Astral Tides",
+          "zh": "虚界潮汐"
+        },
+        "prerequisites": [
+          "_schism"
+        ]
+      },
+      {
+        "objectName": "o_skill_mana_crystal_ico",
+        "assetId": 2615,
+        "varName": "_manaCrystal",
+        "x": 81,
+        "y": 167,
+        "displayName": {
+          "en": "Mana Crystal",
+          "zh": "魔晶"
+        },
+        "prerequisites": [
+          "_schism",
+          "_spatialAnchors"
+        ]
+      },
+      {
+        "objectName": "o_skill_stasis_ico",
+        "assetId": 2535,
+        "varName": "_stasis",
+        "x": 119,
+        "y": 167,
+        "displayName": {
+          "en": "Stasis",
+          "zh": "静滞"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_astral_phantasm_ico",
+        "assetId": 1884,
+        "varName": "_astralPhantom",
+        "x": 24,
+        "y": 223,
+        "displayName": {
+          "en": "Phantasm",
+          "zh": "幻影"
+        },
+        "prerequisites": [
+          "_astralTides"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_extraplanar_geometry",
+        "assetId": 6804,
+        "varName": "_extraplanarGeometry",
+        "x": 62,
+        "y": 223,
+        "displayName": {
+          "en": "Entropy Flare",
+          "zh": "熵爆"
+        },
+        "prerequisites": [
+          "_astralTides",
+          "_manaCrystal"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_aethereal_harmony",
+        "assetId": 1226,
+        "varName": "_aetherealHarmony",
+        "x": 100,
+        "y": 223,
+        "displayName": {
+          "en": "Aether Harmony",
+          "zh": "以太协调"
+        },
+        "prerequisites": [
+          "_manaCrystal"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_beyond_the_veil",
+        "assetId": 4542,
+        "varName": "_beyondVeil",
+        "x": 138,
+        "y": 223,
+        "displayName": {
+          "en": "Beyond the Veil",
+          "zh": "看破帷幕"
+        },
+        "prerequisites": [
+          "_stasis"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_astromancy",
+    "displayName": "Astromancy",
+    "parentGroup": "magic",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_cryomancy",
+    "displayName": "Cryomancy",
+    "parentGroup": "magic",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_electromancy",
+    "displayName": "Electromancy",
+    "parentGroup": "magic",
+    "branchSprite": 6831,
+    "skillAchievement": "Ride_The_Lightning",
+    "nodes": [
+      {
+        "objectName": "o_skill_discharge_ico",
+        "assetId": 185,
+        "varName": "_discharge",
+        "x": 43,
+        "y": 55,
+        "displayName": {
+          "en": "Jolt",
+          "zh": "放电"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_impulse_ico",
+        "assetId": 3058,
+        "varName": "_impulse",
+        "x": 119,
+        "y": 55,
+        "displayName": {
+          "en": "Impulse",
+          "zh": "脉冲"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_residual_charge",
+        "assetId": 9123,
+        "varName": "_residualCharge",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Residual Charge",
+          "zh": "残余电荷"
+        },
+        "prerequisites": [
+          "_discharge"
+        ]
+      },
+      {
+        "objectName": "o_skill_short_circuit_ico",
+        "assetId": 2092,
+        "varName": "_shortCircuit",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Short Circuit",
+          "zh": "短路"
+        },
+        "prerequisites": [
+          "_discharge"
+        ]
+      },
+      {
+        "objectName": "o_skill_static_field_ico",
+        "assetId": 1377,
+        "varName": "_staticField",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Static Field",
+          "zh": "静态场"
+        },
+        "prerequisites": [
+          "_impulse"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_potential_difference",
+        "assetId": 2901,
+        "varName": "_potentialDifference",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Potential Difference",
+          "zh": "势差"
+        },
+        "prerequisites": [
+          "_impulse"
+        ]
+      },
+      {
+        "objectName": "o_skill_chain_lightning_ico",
+        "assetId": 1641,
+        "varName": "_chainLightning",
+        "x": 24,
+        "y": 167,
+        "displayName": {
+          "en": "Chain Lightning",
+          "zh": "连锁闪电"
+        },
+        "prerequisites": [
+          "_residualCharge",
+          "_shortCircuit"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_unlimited_power",
+        "assetId": 9553,
+        "varName": "_unlimitedPower",
+        "x": 62,
+        "y": 167,
+        "displayName": {
+          "en": "Unlimited Power",
+          "zh": "能量无限"
+        },
+        "prerequisites": [
+          "_shortCircuit"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_conduit",
+        "assetId": 9501,
+        "varName": "_conduit",
+        "x": 100,
+        "y": 167,
+        "displayName": {
+          "en": "Conductivity",
+          "zh": "传导"
+        },
+        "prerequisites": [
+          "_staticField"
+        ]
+      },
+      {
+        "objectName": "o_skill_ball_lightning_ico",
+        "assetId": 225,
+        "varName": "_ballLightning",
+        "x": 138,
+        "y": 167,
+        "displayName": {
+          "en": "Ball Lightning",
+          "zh": "球状闪电"
+        },
+        "prerequisites": [
+          "_staticField",
+          "_potentialDifference"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_chain_reaction",
+        "assetId": 8438,
+        "varName": "_chainReaction",
+        "x": 24,
+        "y": 223,
+        "displayName": {
+          "en": "Chain Reaction",
+          "zh": "连锁反应"
+        },
+        "prerequisites": [
+          "_residualCharge",
+          "_shortCircuit",
+          "_staticField",
+          "_potentialDifference"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_resonance_cascade",
+        "assetId": 753,
+        "varName": "_resonanceCascade",
+        "x": 62,
+        "y": 223,
+        "displayName": {
+          "en": "Resonance Cascade",
+          "zh": "级联谐振"
+        },
+        "prerequisites": [
+          "_residualCharge",
+          "_shortCircuit",
+          "_staticField",
+          "_potentialDifference"
+        ]
+      },
+      {
+        "objectName": "o_skill_tempest_ico",
+        "assetId": 1362,
+        "varName": "_tempest",
+        "x": 100,
+        "y": 223,
+        "displayName": {
+          "en": "Tempest",
+          "zh": "风雷大作"
+        },
+        "prerequisites": [
+          "_residualCharge",
+          "_shortCircuit",
+          "_staticField",
+          "_potentialDifference"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_recharge",
+        "assetId": 2175,
+        "varName": "_recharge",
+        "x": 138,
+        "y": 223,
+        "displayName": {
+          "en": "Recharge",
+          "zh": "充电"
+        },
+        "prerequisites": [
+          "_residualCharge",
+          "_shortCircuit",
+          "_staticField",
+          "_potentialDifference"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_geomancy",
+    "displayName": "Geomancy",
+    "parentGroup": "magic",
+    "branchSprite": 5500,
+    "skillAchievement": "Can't_Cheat_The_Mountain",
+    "nodes": [
+      {
+        "objectName": "o_skill_runic_boulder_ico",
+        "assetId": 6464,
+        "varName": "_runicBoulder",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Runic Boulder",
+          "zh": "符文巨石"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_stone_armor_ico",
+        "assetId": 6465,
+        "varName": "_stoneArmor",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Stone Armor",
+          "zh": "石甲"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_fortifying",
+        "assetId": 6481,
+        "varName": "_runeFortifying",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Rune of Fortifying",
+          "zh": "强化符文"
+        },
+        "prerequisites": [
+          "_runicBoulder"
+        ]
+      },
+      {
+        "objectName": "o_skill_stone_spikes_ico",
+        "assetId": 6468,
+        "varName": "_stoneSpikes",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Stone Spikes",
+          "zh": "石刺"
+        },
+        "prerequisites": [
+          "_runicBoulder"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_weakening",
+        "assetId": 6474,
+        "varName": "_runeWeakening",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Rune of Enfeeblement",
+          "zh": "虚弱符文"
+        },
+        "prerequisites": [
+          "_runicBoulder"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_support",
+        "assetId": 6476,
+        "varName": "_runeSupport",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Rune of Sustention",
+          "zh": "延续符文"
+        },
+        "prerequisites": [
+          "_stoneArmor"
+        ]
+      },
+      {
+        "objectName": "o_skill_earth_quake_ico",
+        "assetId": 6470,
+        "varName": "_earthQuake",
+        "x": 24,
+        "y": 167,
+        "displayName": {
+          "en": "Earthquake",
+          "zh": "地动山摇"
+        },
+        "prerequisites": [
+          "_runeFortifying",
+          "_stoneSpikes"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_binding",
+        "assetId": 6473,
+        "varName": "_runeBinding",
+        "x": 62,
+        "y": 167,
+        "displayName": {
+          "en": "Rune of Binding",
+          "zh": "共难符文"
+        },
+        "prerequisites": [
+          "_runeFortifying",
+          "_stoneSpikes"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_impact",
+        "assetId": 6480,
+        "varName": "_runeImpact",
+        "x": 100,
+        "y": 167,
+        "displayName": {
+          "en": "Rune of Unity",
+          "zh": "合一符文"
+        },
+        "prerequisites": [
+          "_runeWeakening"
+        ]
+      },
+      {
+        "objectName": "o_skill_petrification_ico",
+        "assetId": 6466,
+        "varName": "_petrification",
+        "x": 138,
+        "y": 167,
+        "displayName": {
+          "en": "Petrification",
+          "zh": "石化"
+        },
+        "prerequisites": [
+          "_runeWeakening"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_power",
+        "assetId": 6483,
+        "varName": "_runePower",
+        "x": 24,
+        "y": 223,
+        "displayName": {
+          "en": "Rune of Cycle",
+          "zh": "轮转符文"
+        },
+        "prerequisites": [
+          "_earthQuake"
+        ]
+      },
+      {
+        "objectName": "o_skill_runic_explosion_ico",
+        "assetId": 6472,
+        "varName": "_runicExplosion",
+        "x": 62,
+        "y": 223,
+        "displayName": {
+          "en": "Runic Explosion",
+          "zh": "符文爆炸"
+        },
+        "prerequisites": [
+          "_runeBinding"
+        ]
+      },
+      {
+        "objectName": "o_skill_boulder_toss_ico",
+        "assetId": 6469,
+        "varName": "_boulderToss",
+        "x": 100,
+        "y": 223,
+        "displayName": {
+          "en": "Boulder Toss",
+          "zh": "投石"
+        },
+        "prerequisites": [
+          "_runeImpact"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_rune_of_engulfment",
+        "assetId": 6478,
+        "varName": "_runeEngulfment",
+        "x": 138,
+        "y": 223,
+        "displayName": {
+          "en": "Rune of Absorption",
+          "zh": "吸收符文"
+        },
+        "prerequisites": [
+          "_petrification"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_psymancy",
+    "displayName": "Psymancy",
+    "parentGroup": "magic",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_pyromancy",
+    "displayName": "Pyromancy",
+    "parentGroup": "magic",
+    "branchSprite": 1229,
+    "skillAchievement": "Weekend_At_The_Fire_Academy",
+    "nodes": [
+      {
+        "objectName": "o_skill_fire_barrage_ico",
+        "assetId": 6485,
+        "varName": "_fireBarrage",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Fire Barrage",
+          "zh": "连发火球"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_flame_saturation",
+        "assetId": 6499,
+        "varName": "_flameSaturation",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Flame Saturation",
+          "zh": "烈焰回神"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_baptism_of_fire",
+        "assetId": 6502,
+        "varName": "_baptismFire",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Baptism by Fire",
+          "zh": "灼焰浸洗"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_flame_ring_ico",
+        "assetId": 6491,
+        "varName": "_flameRing",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Ring of Fire",
+          "zh": "火环"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_feed_the_flames",
+        "assetId": 6498,
+        "varName": "_feedFlames",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Feed the Flames",
+          "zh": "饲焰"
+        },
+        "prerequisites": [
+          "_fireBarrage"
+        ]
+      },
+      {
+        "objectName": "o_skill_flame_wave_ico",
+        "assetId": 6486,
+        "varName": "_flameWave",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Flame Wave",
+          "zh": "火浪"
+        },
+        "prerequisites": [
+          "_flameSaturation"
+        ]
+      },
+      {
+        "objectName": "o_skill_magma_rain_ico",
+        "assetId": 6488,
+        "varName": "_magmaRain",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Magma Rain",
+          "zh": "岩浆之雨"
+        },
+        "prerequisites": [
+          "_baptismFire",
+          "_flameRing"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_scorch",
+        "assetId": 6500,
+        "varName": "_scorch",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Scorch",
+          "zh": "炙焰"
+        },
+        "prerequisites": [
+          "_baptismFire",
+          "_flameRing"
+        ]
+      },
+      {
+        "objectName": "o_skill_incineration_ico",
+        "assetId": 6494,
+        "varName": "_inceneration",
+        "x": 43,
+        "y": 167,
+        "displayName": {
+          "en": "Incineration",
+          "zh": "焚烬"
+        },
+        "prerequisites": [
+          "_feedFlames",
+          "_flameWave"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_safe_distance",
+        "assetId": 6501,
+        "varName": "_safeDistance",
+        "x": 81,
+        "y": 167,
+        "displayName": {
+          "en": "From Blaze to Furnace",
+          "zh": "烈火熊熊"
+        },
+        "prerequisites": [
+          "_flameWave",
+          "_magmaRain"
+        ]
+      },
+      {
+        "objectName": "o_skill_melting_ray_ico",
+        "assetId": 6495,
+        "varName": "_meltingRay",
+        "x": 119,
+        "y": 167,
+        "displayName": {
+          "en": "Melting Ray",
+          "zh": "熔岩之火"
+        },
+        "prerequisites": [
+          "_magmaRain",
+          "_scorch"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_excess_heat",
+        "assetId": 6496,
+        "varName": "_heat",
+        "x": 43,
+        "y": 223,
+        "displayName": {
+          "en": "Excess Heat",
+          "zh": "余热"
+        },
+        "prerequisites": [
+          "_inceneration"
+        ]
+      },
+      {
+        "objectName": "o_skill_inferno_ico",
+        "assetId": 6489,
+        "varName": "_inferno",
+        "x": 81,
+        "y": 223,
+        "displayName": {
+          "en": "Inferno",
+          "zh": "炎狱"
+        },
+        "prerequisites": [
+          "_inceneration",
+          "_safeDistance",
+          "_meltingRay"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_pyromania",
+        "assetId": 6503,
+        "varName": "_pyromania",
+        "x": 119,
+        "y": 223,
+        "displayName": {
+          "en": "Pyromania",
+          "zh": "与火共舞"
+        },
+        "prerequisites": [
+          "_meltingRay"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_venomancy",
+    "displayName": "Venomancy",
+    "parentGroup": "magic",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_alchemy",
+    "displayName": "Alchemy",
+    "parentGroup": "utility",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_athletics",
+    "displayName": "Athletics",
+    "parentGroup": "utility",
+    "branchSprite": 1783,
+    "skillAchievement": "Do_You_Even_Lift?",
+    "nodes": [
+      {
+        "objectName": "o_pass_skill_disengage",
+        "assetId": 6533,
+        "varName": "_disengage",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Disengage",
+          "zh": "脱身"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_sweep_ico",
+        "assetId": 6522,
+        "varName": "_sweep",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Leg Sweep",
+          "zh": "扫腿"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_never_again",
+        "assetId": 6532,
+        "varName": "_neverAgain",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Not This Time",
+          "zh": "命不该绝"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_power_kick_ico",
+        "assetId": 6521,
+        "varName": "_powerKick",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Mighty Kick",
+          "zh": "猛踹"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_dash_ico",
+        "assetId": 6524,
+        "varName": "_dash",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Dash",
+          "zh": "前冲"
+        },
+        "prerequisites": [
+          "_disengage"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_inner_reserves",
+        "assetId": 6530,
+        "varName": "_innerReserves",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Inner Reserves",
+          "zh": "深藏不露"
+        },
+        "prerequisites": [
+          "_sweep"
+        ]
+      },
+      {
+        "objectName": "o_skill_sudden_strike_ico",
+        "assetId": 6523,
+        "varName": "_suddenStrike",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Sudden Lunge",
+          "zh": "箭步突袭"
+        },
+        "prerequisites": [
+          "_neverAgain"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_vivifying_violence",
+        "assetId": 6535,
+        "varName": "_violence",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Push the Falling",
+          "zh": "愈战愈勇"
+        },
+        "prerequisites": [
+          "_powerKick"
+        ]
+      },
+      {
+        "objectName": "o_skill_elusiveness_ico",
+        "assetId": 6525,
+        "varName": "_elusiveness",
+        "x": 62,
+        "y": 167,
+        "displayName": {
+          "en": "Elusiveness",
+          "zh": "灵敏"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_no_time_to_linger",
+        "assetId": 6534,
+        "varName": "_noTimeLinger",
+        "x": 100,
+        "y": 167,
+        "displayName": {
+          "en": "No Time to Linger",
+          "zh": "事不宜迟"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_sprint_training",
+        "assetId": 6527,
+        "varName": "_training",
+        "x": 43,
+        "y": 223,
+        "displayName": {
+          "en": "Sprint Training",
+          "zh": "冲刺训练"
+        },
+        "prerequisites": [
+          "_elusiveness",
+          "_noTimeLinger"
+        ]
+      },
+      {
+        "objectName": "o_skill_adrenaline_rush_ico",
+        "assetId": 6526,
+        "varName": "_rush",
+        "x": 81,
+        "y": 223,
+        "displayName": {
+          "en": "Adrenaline Rush",
+          "zh": "热血澎湃"
+        },
+        "prerequisites": [
+          "_elusiveness",
+          "_noTimeLinger"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_peak_performance",
+        "assetId": 6531,
+        "varName": "_peakPerf",
+        "x": 119,
+        "y": 223,
+        "displayName": {
+          "en": "Peak Performance",
+          "zh": "巅峰状态"
+        },
+        "prerequisites": [
+          "_elusiveness",
+          "_noTimeLinger"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_basic_armor",
+    "displayName": "Armor",
+    "parentGroup": "utility",
+    "branchSprite": 14686,
+    "skillAchievement": "Enemies_Closer",
+    "nodes": [
+      {
+        "objectName": "o_pass_skill_self_repair",
+        "assetId": 465,
+        "varName": "_selfRepair",
+        "x": 31,
+        "y": 55,
+        "displayName": {
+          "en": "Self-Repair",
+          "zh": "自修自缮"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_brace_for_impact_ico",
+        "assetId": 4903,
+        "varName": "_braceImpact",
+        "x": 81,
+        "y": 55,
+        "displayName": {
+          "en": "Brace for Impact!",
+          "zh": "放马过来！"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_hard_target",
+        "assetId": 486,
+        "varName": "_hardTarget",
+        "x": 131,
+        "y": 55,
+        "displayName": {
+          "en": "Hard Target",
+          "zh": "硬茬"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_active_defence_ico",
+        "assetId": 1099,
+        "varName": "_activeDefence",
+        "x": 31,
+        "y": 128,
+        "displayName": {
+          "en": "Flexible Defense",
+          "zh": "以攻为守"
+        },
+        "prerequisites": [
+          "_braceImpact"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_battle_hardiness",
+        "assetId": 583,
+        "varName": "_battleHardiness",
+        "x": 81,
+        "y": 128,
+        "displayName": {
+          "en": "Battle-Forged",
+          "zh": "久经考验"
+        },
+        "prerequisites": [
+          "_braceImpact"
+        ]
+      },
+      {
+        "objectName": "o_skill_unyielding_defence_ico",
+        "assetId": 2839,
+        "varName": "_unyieldingDefence",
+        "x": 131,
+        "y": 128,
+        "displayName": {
+          "en": "Unyielding Defense",
+          "zh": "岿然不动"
+        },
+        "prerequisites": [
+          "_braceImpact",
+          "_hardTarget"
+        ]
+      },
+      {
+        "objectName": "o_skill_battering_ram_ico",
+        "assetId": 978,
+        "varName": "_batteringRam",
+        "x": 56,
+        "y": 201,
+        "displayName": {
+          "en": "Battering Ram",
+          "zh": "冲撞"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_armor_adjustment",
+        "assetId": 5375,
+        "varName": "_armorAdjustment",
+        "x": 106,
+        "y": 201,
+        "displayName": {
+          "en": "Custom Adjustments",
+          "zh": "自如搭配"
+        },
+        "prerequisites": []
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_combat",
+    "displayName": "Combat",
+    "parentGroup": "utility",
+    "branchSprite": 954,
+    "skillAchievement": "Sun_Tzu_Said_That!",
+    "nodes": [
+      {
+        "objectName": "o_skill_seize_the_initiative_ico",
+        "assetId": 6504,
+        "varName": "_seizeInitiative",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Seize the Initiative",
+          "zh": "掌握主动"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_opportune_moment",
+        "assetId": 6518,
+        "varName": "_opportuneMoment",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Opportune Moment",
+          "zh": "把握时机"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_preparation",
+        "assetId": 6513,
+        "varName": "_preparation",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Setup",
+          "zh": "准备就绪"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_war_cry_ico",
+        "assetId": 6509,
+        "varName": "_warCry",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "War Cry",
+          "zh": "战吼"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_right_on_target",
+        "assetId": 6517,
+        "varName": "_rightTarget",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Right on Target",
+          "zh": "正中目标"
+        },
+        "prerequisites": [
+          "_seizeInitiative"
+        ]
+      },
+      {
+        "objectName": "o_skill_offensive_tactics_ico",
+        "assetId": 6507,
+        "varName": "_offensiveTactics",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Offensive Tactic",
+          "zh": "攻击战术"
+        },
+        "prerequisites": [
+          "_opportuneMoment"
+        ]
+      },
+      {
+        "objectName": "o_skill_defensive_tactics_ico",
+        "assetId": 6506,
+        "varName": "_defensiveTactics",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Defensive Tactic",
+          "zh": "防御战术"
+        },
+        "prerequisites": [
+          "_preparation"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_intimidation",
+        "assetId": 6515,
+        "varName": "_intimidation",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Intimidation",
+          "zh": "震慑"
+        },
+        "prerequisites": [
+          "_warCry"
+        ]
+      },
+      {
+        "objectName": "o_skill_finisher_ico",
+        "assetId": 6510,
+        "varName": "_finisher",
+        "x": 43,
+        "y": 167,
+        "displayName": {
+          "en": "Finisher",
+          "zh": "最后一击"
+        },
+        "prerequisites": [
+          "_rightTarget",
+          "_offensiveTactics"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_stance_training",
+        "assetId": 6519,
+        "varName": "_stanceTraining",
+        "x": 81,
+        "y": 167,
+        "displayName": {
+          "en": "Tactical Advantage",
+          "zh": "战术优势"
+        },
+        "prerequisites": [
+          "_offensiveTactics",
+          "_defensiveTactics"
+        ]
+      },
+      {
+        "objectName": "o_skill_against_the_odds_ico",
+        "assetId": 6512,
+        "varName": "_againstOdds",
+        "x": 119,
+        "y": 167,
+        "displayName": {
+          "en": "Against the Odds",
+          "zh": "力挽狂澜"
+        },
+        "prerequisites": [
+          "_defensiveTactics",
+          "_intimidation"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_armor_breaker",
+        "assetId": 6514,
+        "varName": "_armorBreaker",
+        "x": 43,
+        "y": 223,
+        "displayName": {
+          "en": "Armor Crusher",
+          "zh": "裂甲"
+        },
+        "prerequisites": [
+          "_finisher"
+        ]
+      },
+      {
+        "objectName": "o_skill_thirst_for_battle_ico",
+        "assetId": 6511,
+        "varName": "_thirstBattle",
+        "x": 81,
+        "y": 223,
+        "displayName": {
+          "en": "Thirst for Battle",
+          "zh": "奋力一搏"
+        },
+        "prerequisites": [
+          "_stanceTraining"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_last_effort",
+        "assetId": 6520,
+        "varName": "_lastEffort",
+        "x": 119,
+        "y": 223,
+        "displayName": {
+          "en": "Final Push",
+          "zh": "搏命"
+        },
+        "prerequisites": [
+          "_againstOdds"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_dual_wielding",
+    "displayName": "Dual Wielding",
+    "parentGroup": "utility",
+    "branchSprite": 1143,
+    "skillAchievement": "Destination:_Blood!",
+    "nodes": [
+      {
+        "objectName": "o_skill_series_of_strikes_ico",
+        "assetId": 6536,
+        "varName": "_strikes",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Flurry of Strikes",
+          "zh": "暴风疾雨"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_dual_wielding_training",
+        "assetId": 6544,
+        "varName": "_training",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Dual Wielding Training",
+          "zh": "双持训练"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_deflect_ico",
+        "assetId": 6539,
+        "varName": "_deflect",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Deflect",
+          "zh": "挡避"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_dying_fervor",
+        "assetId": 6546,
+        "varName": "_dyingFervor",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Dying Fervor",
+          "zh": "视死如归"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_enough_for_everyone_ico",
+        "assetId": 6538,
+        "varName": "_enoughEveryone",
+        "x": 24,
+        "y": 128,
+        "displayName": {
+          "en": "Enough for Everyone",
+          "zh": "人人有份"
+        },
+        "prerequisites": [
+          "_strikes"
+        ]
+      },
+      {
+        "objectName": "o_skill_honed_moves_ico",
+        "assetId": 6543,
+        "varName": "_honedMoves",
+        "x": 62,
+        "y": 128,
+        "displayName": {
+          "en": "Concentration",
+          "zh": "全神贯注"
+        },
+        "prerequisites": [
+          "_strikes",
+          "_training"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_berserk_traditions",
+        "assetId": 6545,
+        "varName": "_berserkTradition",
+        "x": 119,
+        "y": 128,
+        "displayName": {
+          "en": "Berserker Tradition",
+          "zh": "狂暴传统"
+        },
+        "prerequisites": [
+          "_deflect",
+          "_dyingFervor"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_unstoppable",
+        "assetId": 6549,
+        "varName": "_unstoppable",
+        "x": 24,
+        "y": 201,
+        "displayName": {
+          "en": "Unstoppable",
+          "zh": "势不可当"
+        },
+        "prerequisites": [
+          "_enoughEveryone"
+        ]
+      },
+      {
+        "objectName": "o_skill_whirlwind_ico",
+        "assetId": 6541,
+        "varName": "_whirlwind",
+        "x": 71,
+        "y": 201,
+        "displayName": {
+          "en": "Whirlwind",
+          "zh": "旋风"
+        },
+        "prerequisites": [
+          "_honedMoves",
+          "_berserkTradition"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_more_blood",
+        "assetId": 6547,
+        "varName": "_moreBlood",
+        "x": 109,
+        "y": 201,
+        "displayName": {
+          "en": "More Blood!",
+          "zh": "再来！"
+        },
+        "prerequisites": [
+          "_honedMoves",
+          "_berserkTradition"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_mastery_of_magic",
+    "displayName": "Magic_Mastery",
+    "parentGroup": "utility",
+    "branchSprite": 2901,
+    "skillAchievement": "Yer_a_Wizard",
+    "nodes": [
+      {
+        "objectName": "o_skill_seal_of_finesse_ico",
+        "assetId": 3210,
+        "varName": "_sealFinesse",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "Seal of Finesse",
+          "zh": "精纯法印"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_precise_movements",
+        "assetId": 1009,
+        "varName": "_preciseMovements",
+        "x": 62,
+        "y": 55,
+        "displayName": {
+          "en": "Precise Movements",
+          "zh": "精准妙手"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_dispersion",
+        "assetId": 1396,
+        "varName": "_dispersion",
+        "x": 100,
+        "y": 55,
+        "displayName": {
+          "en": "Dissipation",
+          "zh": "散法"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_seal_of_power_ico",
+        "assetId": 2560,
+        "varName": "_sealPower",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Seal of Power",
+          "zh": "增强法印"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_seal_of_insight_ico",
+        "assetId": 3484,
+        "varName": "_sealInsight",
+        "x": 24,
+        "y": 111,
+        "displayName": {
+          "en": "Seal of Insight",
+          "zh": "明见法印"
+        },
+        "prerequisites": [
+          "_sealFinesse",
+          "_preciseMovements"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_lingering_incantations",
+        "assetId": 3511,
+        "varName": "_lingeringIncantations",
+        "x": 62,
+        "y": 111,
+        "displayName": {
+          "en": "Lingering Incantations",
+          "zh": "魔法萦回"
+        },
+        "prerequisites": [
+          "_sealFinesse",
+          "_preciseMovements"
+        ]
+      },
+      {
+        "objectName": "o_skill_seal_of_cleansing_ico",
+        "assetId": 8939,
+        "varName": "_sealCleansing",
+        "x": 100,
+        "y": 111,
+        "displayName": {
+          "en": "Seal of Cleansing",
+          "zh": "荡涤法印"
+        },
+        "prerequisites": [
+          "_dispersion"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_spirit_and_body",
+        "assetId": 1022,
+        "varName": "_spiritBody",
+        "x": 138,
+        "y": 111,
+        "displayName": {
+          "en": "Body and Spirit",
+          "zh": "身灵合一"
+        },
+        "prerequisites": [
+          "_sealPower"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_thaumaturgy",
+        "assetId": 9160,
+        "varName": "_thaumaturgy",
+        "x": 62,
+        "y": 167,
+        "displayName": {
+          "en": "Thaumaturgy",
+          "zh": "超凡神通"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_seal_of_reflection_ico",
+        "assetId": 3505,
+        "varName": "_sealReflection",
+        "x": 100,
+        "y": 167,
+        "displayName": {
+          "en": "Seal of Reflection",
+          "zh": "反动法印"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_seal_of_shackles_ico",
+        "assetId": 3981,
+        "varName": "_sealShackles",
+        "x": 62,
+        "y": 223,
+        "displayName": {
+          "en": "Seal of Shackles",
+          "zh": "禁锢法印"
+        },
+        "prerequisites": [
+          "_thaumaturgy",
+          "_sealReflection"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_magic_lore",
+        "assetId": 1755,
+        "varName": "_magicLore",
+        "x": 100,
+        "y": 223,
+        "displayName": {
+          "en": "Forgotten Lore",
+          "zh": "佚失秘识"
+        },
+        "prerequisites": [
+          "_thaumaturgy",
+          "_sealReflection"
+        ]
+      }
+    ]
+  },
+  {
+    "objectName": "o_skill_category_sabotage",
+    "displayName": "Sabotage",
+    "parentGroup": "utility",
+    "nodes": []
+  },
+  {
+    "objectName": "o_skill_category_survival",
+    "displayName": "Survival",
+    "parentGroup": "utility",
+    "branchSprite": 7883,
+    "skillAchievement": "The_Fittest",
+    "nodes": [
+      {
+        "objectName": "o_skill_butchering_ico",
+        "assetId": 6674,
+        "varName": "_butchering",
+        "x": 24,
+        "y": 55,
+        "displayName": {
+          "en": "butchering",
+          "zh": "butchering"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_halt",
+        "assetId": 817,
+        "varName": "_halt",
+        "x": 81,
+        "y": 55,
+        "displayName": {
+          "en": "Make a Halt",
+          "zh": "稍事休息"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_cauterize_wounds_ico",
+        "assetId": 6648,
+        "varName": "_wounds",
+        "x": 138,
+        "y": 55,
+        "displayName": {
+          "en": "Cauterize Wounds",
+          "zh": "烧灼创口"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_resourcefulness",
+        "assetId": 6689,
+        "varName": "_resourcefulness",
+        "x": 24,
+        "y": 128,
+        "displayName": {
+          "en": "Resourcefulness",
+          "zh": "物尽其用"
+        },
+        "prerequisites": [
+          "_butchering"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_trailblazer",
+        "assetId": 9220,
+        "varName": "_trailblazer",
+        "x": 62,
+        "y": 128,
+        "displayName": {
+          "en": "Pathfinder",
+          "zh": "寻踪能手"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_asceticism",
+        "assetId": 2344,
+        "varName": "_asceticism",
+        "x": 100,
+        "y": 128,
+        "displayName": {
+          "en": "Austerity",
+          "zh": "艰苦朴素"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_first_aid_ico",
+        "assetId": 4502,
+        "varName": "_aid",
+        "x": 138,
+        "y": 128,
+        "displayName": {
+          "en": "First Aid",
+          "zh": "紧急处理"
+        },
+        "prerequisites": [
+          "_wounds"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_huntmaster",
+        "assetId": 2225,
+        "varName": "_huntmaster",
+        "x": 24,
+        "y": 201,
+        "displayName": {
+          "en": "Huntmaster",
+          "zh": "狩猎高手"
+        },
+        "prerequisites": [
+          "_resourcefulness"
+        ]
+      },
+      {
+        "objectName": "o_pass_skill_lightning_reflexes",
+        "assetId": 6658,
+        "varName": "_reflexes",
+        "x": 62,
+        "y": 201,
+        "displayName": {
+          "en": "Ever Vigilant",
+          "zh": "时刻机警"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_pass_skill_adaptability",
+        "assetId": 2677,
+        "varName": "_adaptability",
+        "x": 100,
+        "y": 201,
+        "displayName": {
+          "en": "Adaptability",
+          "zh": "适者生存"
+        },
+        "prerequisites": []
+      },
+      {
+        "objectName": "o_skill_will_to_survive_ico",
+        "assetId": 334,
+        "varName": "_survive",
+        "x": 138,
+        "y": 201,
+        "displayName": {
+          "en": "Will to Survive",
+          "zh": "求生欲"
+        },
+        "prerequisites": [
+          "_aid"
+        ]
+      }
+    ]
+  }
+]

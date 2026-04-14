@@ -1,0 +1,24 @@
+.DS_Store
+node_modules
+/build
+/.svelte-kit
+/package
+.env
+.env.*
+!.env.example
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Tauri default placeholder icons
+src-tauri/icons/
+
+# Static placeholder assets
+static/favicon.png
+static/svelte.svg
+static/tauri.svg
+static/vite.svg
+static/fonts/
+
+# Generated files
+e2e_test_inject.csx
+analysis/

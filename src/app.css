@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* ── Inter Variable Font ───────────────────────────────── */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+
+@theme {
+  /*
+   * Desktop-grade dark palette — neutral gray base, minimal accent.
+   * Intentionally desaturated; the UI "disappears" behind the content.
+   *
+   * Contrast ratios (on bg-app #1e1e1e):
+   *   text-bright  #e1e1e4  → 11.3:1
+   *   text-default  #bcbcc4  → 8.3:1
+   *   text-muted   #888892  → 4.8:1
+   *   text-faint   #5a5a64  → 2.7:1 (decorative only)
+   *   accent       #5a9cf6  → 4.8:1
+   */
+  --color-bg-app: #1e1e1e;
+  --color-bg-surface: #252526;
+  --color-bg-elevated: #2d2d2d;
+  --color-bg-inset: #363636;
+  --color-border-subtle: #3e3e42;
+  --color-border-default: #555558;
+  --color-text-bright: #e1e1e4;
+  --color-text-default: #bcbcc4;
+  --color-text-muted: #888892;
+  --color-text-faint: #5a5a64;
+  --color-accent: #5a9cf6;
+  --color-accent-hover: #6eadf8;
+  --color-gold: #cca143;
+  --color-danger: #e05561;
+  --color-success: #7ec66a;
+  --color-warning: #cca143;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+/* ── Desktop app baseline ──────────────────────────────── */
+html, body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Allow text selection only in code previews and inputs */
+pre, code, input, textarea, select, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Disable pull-to-refresh and navigation gestures */
+body {
+  touch-action: none;
+}
+
+/* Re-enable touch for scrollable areas */
+.touch-scroll {
+  touch-action: pan-y;
+}
+
+/* ── Inter font features ───────────────────────────────── */
+body {
+  font-feature-settings: "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Shiki code block styling */
+.shiki {
+  background: transparent !important;
+  overflow-x: auto;
+}
+.shiki code {
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ── Scrollbar (native-feeling thin scrollbar) ─────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a4a50;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a5a62;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── Focus ring (keyboard only) ────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}

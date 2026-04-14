@@ -1,0 +1,21 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "assign",
+      "lhs": {
+        "t": "var",
+        "name": "is_next_turn"
+      },
+      "rhs": {
+        "t": "bool",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "call",
+      "fn": "gml_Script___dsDebuggerMapClear",
+      "args": [
+        {
+          "t": "var",
+          "name": "data"
+        }
+      ]
+    },
+    {
+      "t": "assign",
+      "lhs": {
+        "t": "var",
+        "name": "_enemy_count",
+        "scope": "local"
+      },
+      "rhs": {
+        "t": "call",
+        "fn": "gml_Script_scr_enemy_count_player",
+        "args": [
+          {
+            "t": "num",
+            "value": 5
+          }
+        ]
+      },
+      "local": true
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "var",
+        "name": "_enemy_count",
+        "scope": "local"
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "ds_map_add",
+            "args": [
+              {
+                "t": "var",
+                "name": "data"
+              },
+              {
+                "t": "str",
+                "value": "Pyromantic_Power"
+              },
+              {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 5
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "_enemy_count",
+                  "scope": "local"
+                }
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "ds_map_add",
+            "args": [
+              {
+                "t": "var",
+                "name": "data"
+              },
+              {
+                "t": "str",
+                "value": "Miracle_Chance"
+              },
+              {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 3
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "_enemy_count",
+                  "scope": "local"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

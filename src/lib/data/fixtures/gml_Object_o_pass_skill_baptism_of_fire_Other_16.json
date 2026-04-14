@@ -1,0 +1,490 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "short_circuit",
+        "op": "&&",
+        "conditions": [
+          {
+            "t": "var",
+            "name": "is_open"
+          },
+          {
+            "t": "call",
+            "fn": "instance_exists",
+            "args": [
+              {
+                "t": "var",
+                "name": "owner"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "gml_Script___dsDebuggerMapClear",
+            "args": [
+              {
+                "t": "var",
+                "name": "data"
+              }
+            ]
+          },
+          {
+            "t": "if",
+            "cond": {
+              "t": "binary",
+              "op": "==",
+              "lhs": {
+                "t": "var",
+                "name": "save_counter"
+              },
+              "rhs": {
+                "t": "num",
+                "value": 0
+              }
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "call",
+                  "fn": "ds_map_add",
+                  "args": [
+                    {
+                      "t": "var",
+                      "name": "data"
+                    },
+                    {
+                      "t": "str",
+                      "value": "Fire_Resistance"
+                    },
+                    {
+                      "t": "num",
+                      "value": 33
+                    }
+                  ]
+                }
+              ]
+            },
+            "else": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "postfix",
+                  "op": "--",
+                  "target": {
+                    "t": "var",
+                    "name": "save_counter"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "_fire_count",
+              "scope": "local"
+            },
+            "rhs": {
+              "t": "num",
+              "value": 0
+            },
+            "local": true
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "_owner",
+              "scope": "local"
+            },
+            "rhs": {
+              "t": "var",
+              "name": "owner"
+            },
+            "local": true
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "_vsn",
+              "scope": "local"
+            },
+            "rhs": {
+              "t": "var",
+              "name": "VSN",
+              "left": {
+                "t": "var",
+                "name": "owner"
+              }
+            },
+            "local": true
+          },
+          {
+            "t": "var_decl",
+            "names": [
+              "_enemy_array"
+            ]
+          },
+          {
+            "t": "if",
+            "cond": {
+              "t": "var",
+              "name": "is_enemy_skill"
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_enemy_array",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "gml_Script_scr_enemy_count_around",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "_vsn",
+                        "scope": "local"
+                      },
+                      {
+                        "t": "bool",
+                        "value": false
+                      },
+                      {
+                        "t": "bool",
+                        "value": false
+                      },
+                      {
+                        "t": "bool",
+                        "value": true
+                      },
+                      {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "else": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_enemy_array",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "gml_Script_scr_enemy_count_player",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "_vsn",
+                        "scope": "local"
+                      },
+                      {
+                        "t": "bool",
+                        "value": true
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "_size",
+              "scope": "local"
+            },
+            "rhs": {
+              "t": "call",
+              "fn": "array_length",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "_enemy_array",
+                  "scope": "local"
+                }
+              ]
+            },
+            "local": true
+          },
+          {
+            "t": "for",
+            "init": {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "i",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "num",
+                "value": 0
+              },
+              "local": true
+            },
+            "cond": {
+              "t": "binary",
+              "op": "<",
+              "lhs": {
+                "t": "var",
+                "name": "i",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "var",
+                "name": "_size",
+                "scope": "local"
+              }
+            },
+            "step": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "postfix",
+                  "op": "++",
+                  "target": {
+                    "t": "var",
+                    "name": "i",
+                    "scope": "local"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "with",
+                  "target": {
+                    "t": "var",
+                    "name": "_enemy_array",
+                    "scope": "local",
+                    "indices": [
+                      {
+                        "t": "var",
+                        "name": "i",
+                        "scope": "local"
+                      }
+                    ]
+                  },
+                  "body": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "if",
+                        "cond": {
+                          "t": "binary",
+                          "op": "<=",
+                          "lhs": {
+                            "t": "call",
+                            "fn": "gml_Script_scr_tile_distance_min",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "_owner",
+                                "scope": "local"
+                              },
+                              {
+                                "t": "var",
+                                "name": "id"
+                              }
+                            ]
+                          },
+                          "rhs": {
+                            "t": "num",
+                            "value": 1
+                          }
+                        },
+                        "then": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "postfix",
+                              "op": "++",
+                              "target": {
+                                "t": "var",
+                                "name": "_fire_count",
+                                "scope": "local"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "with",
+            "target": {
+              "t": "macro",
+              "name": "o_p_fire"
+            },
+            "body": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_distance",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "gml_Script_scr_tile_distance",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "id"
+                      },
+                      {
+                        "t": "var",
+                        "name": "_owner",
+                        "scope": "local"
+                      }
+                    ]
+                  },
+                  "local": true
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": "<=",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_distance",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "var",
+                      "name": "_vsn",
+                      "scope": "local"
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "compound",
+                        "op": "+",
+                        "lhs": {
+                          "t": "var",
+                          "name": "_fire_count",
+                          "scope": "local"
+                        },
+                        "rhs": {
+                          "t": "binary",
+                          "op": "+",
+                          "lhs": {
+                            "t": "num",
+                            "value": 1
+                          },
+                          "rhs": {
+                            "t": "binary",
+                            "op": "<=",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_distance",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 1
+                            },
+                            "group": true
+                          },
+                          "group": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "if",
+            "cond": {
+              "t": "binary",
+              "op": ">",
+              "lhs": {
+                "t": "var",
+                "name": "_fire_count",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "num",
+                "value": 0
+              }
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "call",
+                  "fn": "ds_map_add",
+                  "args": [
+                    {
+                      "t": "var",
+                      "name": "data"
+                    },
+                    {
+                      "t": "str",
+                      "value": "Pyromantic_Power"
+                    },
+                    {
+                      "t": "binary",
+                      "op": "*",
+                      "lhs": {
+                        "t": "num",
+                        "value": 2.5
+                      },
+                      "rhs": {
+                        "t": "var",
+                        "name": "_fire_count",
+                        "scope": "local"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

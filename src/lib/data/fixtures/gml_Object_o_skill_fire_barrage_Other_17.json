@@ -1,0 +1,127 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "if",
+      "cond": {
+        "t": "call",
+        "fn": "instance_exists",
+        "args": [
+          {
+            "t": "var",
+            "name": "owner"
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "ds_map_replace",
+            "args": [
+              {
+                "t": "var",
+                "name": "data"
+              },
+              {
+                "t": "str",
+                "value": "Fire_Damage"
+              },
+              {
+                "t": "binary",
+                "op": "/",
+                "lhs": {
+                  "t": "binary",
+                  "op": "*",
+                  "lhs": {
+                    "t": "binary",
+                    "op": "*",
+                    "lhs": {
+                      "t": "num",
+                      "value": 7
+                    },
+                    "rhs": {
+                      "t": "binary",
+                      "op": "+",
+                      "lhs": {
+                        "t": "num",
+                        "value": 1
+                      },
+                      "rhs": {
+                        "t": "binary",
+                        "op": "/",
+                        "lhs": {
+                          "t": "var",
+                          "name": "Pyromantic_Power",
+                          "left": {
+                            "t": "var",
+                            "name": "owner"
+                          }
+                        },
+                        "rhs": {
+                          "t": "num",
+                          "value": 100
+                        },
+                        "group": true
+                      },
+                      "group": true
+                    }
+                  },
+                  "rhs": {
+                    "t": "var",
+                    "name": "Magic_Power",
+                    "left": {
+                      "t": "var",
+                      "name": "owner"
+                    }
+                  },
+                  "group": true
+                },
+                "rhs": {
+                  "t": "num",
+                  "value": 100
+                }
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "ds_map_replace",
+            "args": [
+              {
+                "t": "var",
+                "name": "data"
+              },
+              {
+                "t": "str",
+                "value": "Hit_Chance"
+              },
+              {
+                "t": "binary",
+                "op": "-",
+                "lhs": {
+                  "t": "var",
+                  "name": "Spell_Hit_Chance",
+                  "left": {
+                    "t": "var",
+                    "name": "owner"
+                  }
+                },
+                "rhs": {
+                  "t": "num",
+                  "value": 10
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    }
+  ]
+}

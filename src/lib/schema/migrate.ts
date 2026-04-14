@@ -1,12 +1,13 @@
 /**
  * Schema migration infrastructure.
  *
- * Each migration transforms SkillFile JSON from version N to N+1.
+ * Each migration transforms a project file JSON from version N to N+1.
  * Migrations are applied in sequence until CURRENT_VERSION is reached.
  */
 
-import { CURRENT_VERSION } from "./skill";
-import type { SkillFile } from "./skill";
+import type { SkillForgeFile } from "./entity";
+
+const CURRENT_VERSION = 1;
 
 type MigrationFn = (data: Record<string, unknown>) => Record<string, unknown>;
 
@@ -21,7 +22,7 @@ export function registerMigration(fromVersion: number, fn: MigrationFn): void {
 }
 
 /** Apply all needed migrations to bring data up to CURRENT_VERSION. */
-export function migrateToLatest(raw: Record<string, unknown>): SkillFile {
+export function migrateToLatest(raw: Record<string, unknown>): SkillForgeFile {
   let version = raw.version as number;
   let data = structuredClone(raw);
 
@@ -37,5 +38,5 @@ export function migrateToLatest(raw: Record<string, unknown>): SkillFile {
     data.version = version;
   }
 
-  return data as unknown as SkillFile;
+  return data as unknown as SkillForgeFile;
 }

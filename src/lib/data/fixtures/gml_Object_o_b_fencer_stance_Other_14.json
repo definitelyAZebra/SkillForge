@@ -1,0 +1,18 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "postfix",
+      "op": "++",
+      "target": {
+        "t": "var",
+        "name": "stage"
+      }
+    },
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "unary",
+        "op": "!",
+        "value": {
+          "t": "var",
+          "name": "is_open"
+        }
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "exit"
+          }
+        ]
+      }
+    }
+  ]
+}

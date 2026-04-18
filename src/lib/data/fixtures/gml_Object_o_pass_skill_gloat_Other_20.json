@@ -1,0 +1,262 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "if",
+      "cond": {
+        "t": "var",
+        "name": "is_open"
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "if",
+            "cond": {
+              "t": "short_circuit",
+              "op": "||",
+              "conditions": [
+                {
+                  "t": "call",
+                  "fn": "scr_is_weapon_type_any_hand",
+                  "args": [
+                    {
+                      "t": "str",
+                      "value": "sword"
+                    }
+                  ]
+                },
+                {
+                  "t": "var",
+                  "name": "is_enemy_skill"
+                }
+              ]
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_crt",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "num",
+                    "value": 1.5
+                  },
+                  "local": true
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_wdmg",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "num",
+                    "value": 3
+                  },
+                  "local": true
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_manasteal",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "num",
+                    "value": 3
+                  },
+                  "local": true
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_count",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "scr_instance_in_list",
+                    "args": [
+                      {
+                        "t": "num",
+                        "value": 5847
+                      },
+                      {
+                        "t": "var",
+                        "name": "buffs",
+                        "left": {
+                          "t": "var",
+                          "name": "target"
+                        }
+                      },
+                      {
+                        "t": "bool",
+                        "value": false
+                      }
+                    ]
+                  },
+                  "local": true
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_bleed_count",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "scr_instance_in_list",
+                    "args": [
+                      {
+                        "t": "num",
+                        "value": 5988
+                      },
+                      {
+                        "t": "var",
+                        "name": "buffs",
+                        "left": {
+                          "t": "var",
+                          "name": "target"
+                        }
+                      },
+                      {
+                        "t": "bool",
+                        "value": false
+                      }
+                    ]
+                  },
+                  "local": true
+                },
+                {
+                  "t": "compound",
+                  "op": "+",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_count",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "var",
+                    "name": "_bleed_count",
+                    "scope": "local"
+                  }
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_count",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "with",
+                        "target": {
+                          "t": "var",
+                          "name": "owner"
+                        },
+                        "body": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "compound",
+                              "op": "+",
+                              "lhs": {
+                                "t": "var",
+                                "name": "CRT"
+                              },
+                              "rhs": {
+                                "t": "binary",
+                                "op": "*",
+                                "lhs": {
+                                  "t": "var",
+                                  "name": "_crt",
+                                  "scope": "local"
+                                },
+                                "rhs": {
+                                  "t": "var",
+                                  "name": "_count",
+                                  "scope": "local"
+                                },
+                                "group": true
+                              }
+                            },
+                            {
+                              "t": "compound",
+                              "op": "+",
+                              "lhs": {
+                                "t": "var",
+                                "name": "Weapon_Damage"
+                              },
+                              "rhs": {
+                                "t": "binary",
+                                "op": "*",
+                                "lhs": {
+                                  "t": "var",
+                                  "name": "_wdmg",
+                                  "scope": "local"
+                                },
+                                "rhs": {
+                                  "t": "var",
+                                  "name": "_count",
+                                  "scope": "local"
+                                },
+                                "group": true
+                              }
+                            },
+                            {
+                              "t": "compound",
+                              "op": "+",
+                              "lhs": {
+                                "t": "var",
+                                "name": "Manasteal"
+                              },
+                              "rhs": {
+                                "t": "binary",
+                                "op": "*",
+                                "lhs": {
+                                  "t": "var",
+                                  "name": "_manasteal",
+                                  "scope": "local"
+                                },
+                                "rhs": {
+                                  "t": "var",
+                                  "name": "_count",
+                                  "scope": "local"
+                                },
+                                "group": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

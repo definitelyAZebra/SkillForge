@@ -3,9 +3,12 @@ export type {
   EntityKindValue,
   EventHandler,
   Entity,
-  SkillUnit,
-  SkillConfig,
+  EntityMeta,
   SkillForgeFile,
+  SkillTree,
+  TreeNode,
+  TreeEdge,
+  TierDef,
 } from "./entity";
 export {
   EntityKind,

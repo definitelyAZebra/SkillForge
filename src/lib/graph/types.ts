@@ -96,6 +96,7 @@ export function isAtomExpr(expr: GmlExpr): boolean {
     case "macro":
     case "enum":
     case "raw_expr":
+    case "fn_ref":
       return true;
     case "var":
       return !(expr as GmlVar).left && !((expr as GmlVar).indices?.length);

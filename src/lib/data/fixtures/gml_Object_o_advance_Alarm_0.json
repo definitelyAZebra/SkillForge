@@ -1,0 +1,559 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "if",
+      "cond": {
+        "t": "short_circuit",
+        "op": "&&",
+        "conditions": [
+          {
+            "t": "call",
+            "fn": "instance_exists",
+            "args": [
+              {
+                "t": "var",
+                "name": "owner"
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "instance_exists",
+            "args": [
+              {
+                "t": "var",
+                "name": "target"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "turn_count"
+            },
+            "rhs": {
+              "t": "call",
+              "fn": "scr_tile_distance_min",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "owner"
+                },
+                {
+                  "t": "var",
+                  "name": "target"
+                }
+              ]
+            }
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "xx"
+            },
+            "rhs": {
+              "t": "call",
+              "fn": "scr_round_cell",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "x",
+                  "left": {
+                    "t": "var",
+                    "name": "owner"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "yy"
+            },
+            "rhs": {
+              "t": "call",
+              "fn": "scr_round_cell",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "y",
+                  "left": {
+                    "t": "var",
+                    "name": "owner"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "if",
+            "cond": {
+              "t": "short_circuit",
+              "op": "&&",
+              "conditions": [
+                {
+                  "t": "binary",
+                  "op": ">",
+                  "lhs": {
+                    "t": "var",
+                    "name": "turn_count"
+                  },
+                  "rhs": {
+                    "t": "num",
+                    "value": 1
+                  }
+                },
+                {
+                  "t": "call",
+                  "fn": "ds_list_empty",
+                  "args": [
+                    {
+                      "t": "var",
+                      "name": "lock_turn",
+                      "left": {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "with",
+                  "target": {
+                    "t": "var",
+                    "name": "owner"
+                  },
+                  "body": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "scr_movementDust",
+                        "args": []
+                      },
+                      {
+                        "t": "if",
+                        "cond": {
+                          "t": "unary",
+                          "op": "!",
+                          "value": {
+                            "t": "call",
+                            "fn": "scr_one_path_move",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "target",
+                                "scope": "other"
+                              },
+                              {
+                                "t": "bool",
+                                "value": true
+                              },
+                              {
+                                "t": "var",
+                                "name": "id"
+                              }
+                            ]
+                          }
+                        },
+                        "then": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "call",
+                              "fn": "instance_destroy",
+                              "args": [
+                                {
+                                  "t": "var",
+                                  "name": "id",
+                                  "scope": "other"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "alarm",
+                    "indices": [
+                      {
+                        "t": "num",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "rhs": {
+                    "t": "num",
+                    "value": 2
+                  }
+                }
+              ]
+            },
+            "else": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "call",
+                  "fn": "scr_skill_call_passive",
+                  "args": [
+                    {
+                      "t": "num",
+                      "value": 6377
+                    },
+                    {
+                      "t": "var",
+                      "name": "owner"
+                    }
+                  ]
+                },
+                {
+                  "t": "call",
+                  "fn": "scr_skill_call_buff",
+                  "args": [
+                    {
+                      "t": "num",
+                      "value": 6009
+                    },
+                    {
+                      "t": "var",
+                      "name": "owner"
+                    }
+                  ]
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": "==",
+                    "lhs": {
+                      "t": "var",
+                      "name": "turn_count"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 1
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "assign",
+                        "lhs": {
+                          "t": "var",
+                          "name": "_bleed_res",
+                          "scope": "local"
+                        },
+                        "rhs": {
+                          "t": "binary",
+                          "op": "*",
+                          "lhs": {
+                            "t": "num",
+                            "value": 1.5
+                          },
+                          "rhs": {
+                            "t": "var",
+                            "name": "AGL",
+                            "left": {
+                              "t": "var",
+                              "name": "owner"
+                            }
+                          }
+                        },
+                        "local": true
+                      },
+                      {
+                        "t": "assign",
+                        "lhs": {
+                          "t": "var",
+                          "name": "_damage_rec",
+                          "scope": "local"
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "PRC",
+                          "left": {
+                            "t": "var",
+                            "name": "owner"
+                          }
+                        },
+                        "local": true
+                      },
+                      {
+                        "t": "assign",
+                        "lhs": {
+                          "t": "var",
+                          "name": "_target",
+                          "scope": "local"
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "target"
+                        },
+                        "local": true
+                      },
+                      {
+                        "t": "assign",
+                        "lhs": {
+                          "t": "var",
+                          "name": "_object_index",
+                          "scope": "local"
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "object_index"
+                        },
+                        "local": true
+                      },
+                      {
+                        "t": "with",
+                        "target": {
+                          "t": "var",
+                          "name": "owner"
+                        },
+                        "body": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "assign",
+                              "lhs": {
+                                "t": "var",
+                                "name": "hit",
+                                "scope": "local"
+                              },
+                              "rhs": {
+                                "t": "call",
+                                "fn": "scr_skill_attack",
+                                "args": [
+                                  {
+                                    "t": "str",
+                                    "value": "sword"
+                                  }
+                                ]
+                              },
+                              "local": true
+                            },
+                            {
+                              "t": "call",
+                              "fn": "scr_hit_deformation",
+                              "args": [
+                                {
+                                  "t": "var",
+                                  "name": "target",
+                                  "scope": "other"
+                                },
+                                {
+                                  "t": "num",
+                                  "value": 5618
+                                }
+                              ]
+                            },
+                            {
+                              "t": "if",
+                              "cond": {
+                                "t": "short_circuit",
+                                "op": "&&",
+                                "conditions": [
+                                  {
+                                    "t": "var",
+                                    "name": "hit",
+                                    "scope": "local"
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "is_deal_damage"
+                                  }
+                                ]
+                              },
+                              "then": {
+                                "t": "block",
+                                "children": [
+                                  {
+                                    "t": "call",
+                                    "fn": "scr_temp_effect_update",
+                                    "args": [
+                                      {
+                                        "t": "var",
+                                        "name": "_object_index",
+                                        "scope": "local"
+                                      },
+                                      {
+                                        "t": "var",
+                                        "name": "_target",
+                                        "scope": "local"
+                                      },
+                                      {
+                                        "t": "str",
+                                        "value": "Bleeding_Resistance"
+                                      },
+                                      {
+                                        "t": "unary",
+                                        "op": "-",
+                                        "value": {
+                                          "t": "var",
+                                          "name": "_bleed_res",
+                                          "scope": "local"
+                                        }
+                                      },
+                                      {
+                                        "t": "num",
+                                        "value": 5
+                                      },
+                                      {
+                                        "t": "num",
+                                        "value": 1
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "t": "call",
+                                    "fn": "scr_temp_effect_update",
+                                    "args": [
+                                      {
+                                        "t": "var",
+                                        "name": "_object_index",
+                                        "scope": "local"
+                                      },
+                                      {
+                                        "t": "var",
+                                        "name": "_target",
+                                        "scope": "local"
+                                      },
+                                      {
+                                        "t": "str",
+                                        "value": "Damage_Received"
+                                      },
+                                      {
+                                        "t": "unary",
+                                        "op": "-",
+                                        "value": {
+                                          "t": "var",
+                                          "name": "_damage_rec",
+                                          "scope": "local"
+                                        }
+                                      },
+                                      {
+                                        "t": "num",
+                                        "value": 5
+                                      },
+                                      {
+                                        "t": "num",
+                                        "value": 1
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "call",
+                    "fn": "is_player",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "with",
+                        "target": {
+                          "t": "macro",
+                          "name": "o_player"
+                        },
+                        "body": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "call",
+                              "fn": "event_user",
+                              "args": [
+                                {
+                                  "t": "num",
+                                  "value": 5
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "t": "with",
+                        "target": {
+                          "t": "macro",
+                          "name": "o_fogrender"
+                        },
+                        "body": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "call",
+                              "fn": "event_user",
+                              "args": [
+                                {
+                                  "t": "num",
+                                  "value": 2
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "call",
+                  "fn": "event_inherited",
+                  "args": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "event_inherited",
+            "args": []
+          }
+        ]
+      }
+    }
+  ]
+}

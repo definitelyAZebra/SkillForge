@@ -1,0 +1,519 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "assign",
+      "lhs": {
+        "t": "var",
+        "name": "lhand",
+        "scope": "local"
+      },
+      "rhs": {
+        "t": "call",
+        "fn": "scr_is_weapon_type",
+        "args": [
+          {
+            "t": "str",
+            "value": "sword"
+          }
+        ]
+      },
+      "local": true
+    },
+    {
+      "t": "assign",
+      "lhs": {
+        "t": "var",
+        "name": "rhand",
+        "scope": "local"
+      },
+      "rhs": {
+        "t": "call",
+        "fn": "scr_is_right_hand_type",
+        "args": [
+          {
+            "t": "str",
+            "value": "sword"
+          }
+        ]
+      },
+      "local": true
+    },
+    {
+      "t": "call",
+      "fn": "__dsDebuggerMapClear",
+      "args": [
+        {
+          "t": "var",
+          "name": "data"
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "short_circuit",
+        "op": "||",
+        "conditions": [
+          {
+            "t": "var",
+            "name": "lhand",
+            "scope": "local"
+          },
+          {
+            "t": "var",
+            "name": "rhand",
+            "scope": "local"
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "_durability_ration",
+              "scope": "local"
+            },
+            "rhs": {
+              "t": "num",
+              "value": 0
+            },
+            "local": true
+          },
+          {
+            "t": "with",
+            "target": {
+              "t": "macro",
+              "name": "o_inv_right_hand"
+            },
+            "body": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "with",
+                  "target": {
+                    "t": "var",
+                    "name": "children"
+                  },
+                  "body": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "if",
+                        "cond": {
+                          "t": "binary",
+                          "op": "==",
+                          "lhs": {
+                            "t": "var",
+                            "name": "type"
+                          },
+                          "rhs": {
+                            "t": "str",
+                            "value": "sword"
+                          }
+                        },
+                        "then": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "assign",
+                              "lhs": {
+                                "t": "var",
+                                "name": "_durability_ration",
+                                "scope": "local"
+                              },
+                              "rhs": {
+                                "t": "binary",
+                                "op": "/",
+                                "lhs": {
+                                  "t": "call",
+                                  "fn": "scr_inv_atr",
+                                  "args": [
+                                    {
+                                      "t": "str",
+                                      "value": "Duration"
+                                    }
+                                  ]
+                                },
+                                "rhs": {
+                                  "t": "call",
+                                  "fn": "scr_inv_atr",
+                                  "args": [
+                                    {
+                                      "t": "str",
+                                      "value": "MaxDuration"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "if",
+            "cond": {
+              "t": "var",
+              "name": "_durability_ration",
+              "scope": "local"
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0.8
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "ds_map_add",
+                        "args": [
+                          {
+                            "t": "var",
+                            "name": "data"
+                          },
+                          {
+                            "t": "str",
+                            "value": "Bleeding_Chance_Main"
+                          },
+                          {
+                            "t": "num",
+                            "value": 7
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0.9
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "ds_map_add",
+                        "args": [
+                          {
+                            "t": "var",
+                            "name": "data"
+                          },
+                          {
+                            "t": "str",
+                            "value": "Weapon_Damage_Main"
+                          },
+                          {
+                            "t": "num",
+                            "value": 5
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0.95
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "ds_map_add",
+                        "args": [
+                          {
+                            "t": "var",
+                            "name": "data"
+                          },
+                          {
+                            "t": "str",
+                            "value": "CRT_Main"
+                          },
+                          {
+                            "t": "num",
+                            "value": 3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "_durability_ration",
+              "scope": "local"
+            },
+            "rhs": {
+              "t": "num",
+              "value": 0
+            }
+          },
+          {
+            "t": "with",
+            "target": {
+              "t": "macro",
+              "name": "o_inv_left_hand"
+            },
+            "body": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "with",
+                  "target": {
+                    "t": "var",
+                    "name": "children"
+                  },
+                  "body": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "if",
+                        "cond": {
+                          "t": "binary",
+                          "op": "==",
+                          "lhs": {
+                            "t": "var",
+                            "name": "type"
+                          },
+                          "rhs": {
+                            "t": "str",
+                            "value": "sword"
+                          }
+                        },
+                        "then": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "assign",
+                              "lhs": {
+                                "t": "var",
+                                "name": "_durability_ration",
+                                "scope": "local"
+                              },
+                              "rhs": {
+                                "t": "binary",
+                                "op": "/",
+                                "lhs": {
+                                  "t": "call",
+                                  "fn": "scr_inv_atr",
+                                  "args": [
+                                    {
+                                      "t": "str",
+                                      "value": "Duration"
+                                    }
+                                  ]
+                                },
+                                "rhs": {
+                                  "t": "call",
+                                  "fn": "scr_inv_atr",
+                                  "args": [
+                                    {
+                                      "t": "str",
+                                      "value": "MaxDuration"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "t": "if",
+            "cond": {
+              "t": "var",
+              "name": "_durability_ration",
+              "scope": "local"
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0.8
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "ds_map_add",
+                        "args": [
+                          {
+                            "t": "var",
+                            "name": "data"
+                          },
+                          {
+                            "t": "str",
+                            "value": "Bleeding_Chance_Off"
+                          },
+                          {
+                            "t": "num",
+                            "value": 7
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0.9
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "ds_map_add",
+                        "args": [
+                          {
+                            "t": "var",
+                            "name": "data"
+                          },
+                          {
+                            "t": "str",
+                            "value": "Weapon_Damage_Off"
+                          },
+                          {
+                            "t": "num",
+                            "value": 5
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0.95
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "call",
+                        "fn": "ds_map_add",
+                        "args": [
+                          {
+                            "t": "var",
+                            "name": "data"
+                          },
+                          {
+                            "t": "str",
+                            "value": "CRT_Off"
+                          },
+                          {
+                            "t": "num",
+                            "value": 3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    }
+  ]
+}

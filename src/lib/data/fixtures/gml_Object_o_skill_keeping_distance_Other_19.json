@@ -1,0 +1,50 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "with",
+      "target": {
+        "t": "macro",
+        "name": "o_player"
+      },
+      "body": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "scr_setside",
+            "args": [
+              {
+                "t": "num",
+                "value": 6939
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "t": "with",
+      "target": {
+        "t": "macro",
+        "name": "o_skill_tile_indicator"
+      },
+      "body": {
+        "t": "block",
+        "children": [
+          {
+            "t": "assign",
+            "lhs": {
+              "t": "var",
+              "name": "sprite_index"
+            },
+            "rhs": {
+              "t": "macro",
+              "name": "s_tile_indicator_white"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

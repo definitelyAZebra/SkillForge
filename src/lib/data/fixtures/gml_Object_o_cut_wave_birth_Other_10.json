@@ -1,0 +1,54 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "if",
+      "cond": {
+        "t": "unary",
+        "op": "!",
+        "value": {
+          "t": "var",
+          "name": "is_execute"
+        }
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "scr_skill_call_buff",
+            "args": [
+              {
+                "t": "num",
+                "value": 6009
+              },
+              {
+                "t": "var",
+                "name": "owner"
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "scr_skill_call_passive",
+            "args": [
+              {
+                "t": "num",
+                "value": 6377
+              },
+              {
+                "t": "var",
+                "name": "owner"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    }
+  ]
+}

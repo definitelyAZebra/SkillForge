@@ -420,6 +420,9 @@ class GraphReader {
       case "raw_expr":
         return maybeGroup({ t: "raw_expr", code: d.code as string }, d);
 
+      case "fn_ref":
+        return maybeGroup({ t: "fn_ref", name: d.name as string }, d);
+
       default:
         throw new Error(`Unknown expression node type: ${node.type}`);
     }

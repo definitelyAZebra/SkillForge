@@ -1,0 +1,48 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "with",
+      "target": {
+        "t": "var",
+        "name": "owner"
+      },
+      "body": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "scr_guiAnimation_ext",
+            "args": [
+              {
+                "t": "var",
+                "name": "x"
+              },
+              {
+                "t": "var",
+                "name": "y"
+              },
+              {
+                "t": "num",
+                "value": 287
+              },
+              {
+                "t": "num",
+                "value": 1
+              },
+              {
+                "t": "num",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

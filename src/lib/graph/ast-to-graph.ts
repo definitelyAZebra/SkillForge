@@ -288,6 +288,10 @@ class GraphBuilder {
           this.resolveExpr(id, `element${i}`, expr.elements[i], data);
         }
         break;
+
+      case "fn_ref":
+        data.name = expr.name;
+        break;
     }
 
     this.nodes.push({ id, type: expr.t, position: { x: 0, y: 0 }, data });

@@ -1,0 +1,100 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "short_circuit",
+        "op": "&&",
+        "conditions": [
+          {
+            "t": "var",
+            "name": "is_open"
+          },
+          {
+            "t": "call",
+            "fn": "instance_exists",
+            "args": [
+              {
+                "t": "var",
+                "name": "owner"
+              }
+            ]
+          },
+          {
+            "t": "binary",
+            "op": "!=",
+            "lhs": {
+              "t": "var",
+              "name": "attack_result"
+            },
+            "rhs": {
+              "t": "str",
+              "value": "miss"
+            }
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "if",
+            "cond": {
+              "t": "short_circuit",
+              "op": "||",
+              "conditions": [
+                {
+                  "t": "call",
+                  "fn": "scr_is_weapon_type_any_hand",
+                  "args": [
+                    {
+                      "t": "str",
+                      "value": "sword"
+                    }
+                  ]
+                },
+                {
+                  "t": "var",
+                  "name": "is_enemy_skill"
+                }
+              ]
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "call",
+                  "fn": "scr_effect_update",
+                  "args": [
+                    {
+                      "t": "num",
+                      "value": 3944
+                    },
+                    {
+                      "t": "var",
+                      "name": "owner"
+                    },
+                    {
+                      "t": "num",
+                      "value": 5
+                    },
+                    {
+                      "t": "num",
+                      "value": 5
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

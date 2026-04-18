@@ -1,0 +1,341 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "call",
+        "fn": "instance_exists",
+        "args": [
+          {
+            "t": "var",
+            "name": "owner"
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "if",
+            "cond": {
+              "t": "short_circuit",
+              "op": "&&",
+              "conditions": [
+                {
+                  "t": "var",
+                  "name": "is_open"
+                },
+                {
+                  "t": "short_circuit",
+                  "op": "||",
+                  "conditions": [
+                    {
+                      "t": "var",
+                      "name": "is_enemy_skill"
+                    },
+                    {
+                      "t": "call",
+                      "fn": "scr_is_weapon_type_any_hand",
+                      "args": [
+                        {
+                          "t": "str",
+                          "value": "sword"
+                        }
+                      ]
+                    }
+                  ],
+                  "group": true
+                }
+              ]
+            },
+            "then": {
+              "t": "block",
+              "children": [
+                {
+                  "t": "call",
+                  "fn": "scr_temp_effect_update",
+                  "args": [
+                    {
+                      "t": "var",
+                      "name": "object_index"
+                    },
+                    {
+                      "t": "var",
+                      "name": "owner"
+                    },
+                    {
+                      "t": "str",
+                      "value": "MP_Restoration"
+                    },
+                    {
+                      "t": "num",
+                      "value": 15
+                    },
+                    {
+                      "t": "num",
+                      "value": 5
+                    },
+                    {
+                      "t": "num",
+                      "value": 4
+                    }
+                  ]
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_skill_array",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "array_init",
+                    "elements": [
+                      {
+                        "t": "num",
+                        "value": 6167
+                      },
+                      {
+                        "t": "num",
+                        "value": 6168
+                      },
+                      {
+                        "t": "num",
+                        "value": 6169
+                      }
+                    ]
+                  },
+                  "local": true
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_array_length",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "array_length",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "_skill_array",
+                        "scope": "local"
+                      }
+                    ]
+                  },
+                  "local": true
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_skill_array",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "call",
+                    "fn": "array_shuffle",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "_skill_array",
+                        "scope": "local"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "assign",
+                  "lhs": {
+                    "t": "var",
+                    "name": "_is_change_kd",
+                    "scope": "local"
+                  },
+                  "rhs": {
+                    "t": "bool",
+                    "value": false
+                  },
+                  "local": true
+                },
+                {
+                  "t": "for",
+                  "init": {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "i",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0
+                    },
+                    "local": true
+                  },
+                  "cond": {
+                    "t": "binary",
+                    "op": "<",
+                    "lhs": {
+                      "t": "var",
+                      "name": "i",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "var",
+                      "name": "_array_length",
+                      "scope": "local"
+                    }
+                  },
+                  "step": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "postfix",
+                        "op": "++",
+                        "target": {
+                          "t": "var",
+                          "name": "i",
+                          "scope": "local"
+                        }
+                      }
+                    ]
+                  },
+                  "body": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "with",
+                        "target": {
+                          "t": "var",
+                          "name": "_skill_array",
+                          "scope": "local",
+                          "indices": [
+                            {
+                              "t": "var",
+                              "name": "i",
+                              "scope": "local"
+                            }
+                          ]
+                        },
+                        "body": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "assign",
+                              "lhs": {
+                                "t": "var",
+                                "name": "_kd",
+                                "scope": "local"
+                              },
+                              "rhs": {
+                                "t": "call",
+                                "fn": "scr_get_value_Dmap",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "skill"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "KD"
+                                  }
+                                ]
+                              },
+                              "local": true
+                            },
+                            {
+                              "t": "if",
+                              "cond": {
+                                "t": "binary",
+                                "op": ">",
+                                "lhs": {
+                                  "t": "var",
+                                  "name": "_kd",
+                                  "scope": "local"
+                                },
+                                "rhs": {
+                                  "t": "num",
+                                  "value": 0
+                                }
+                              },
+                              "then": {
+                                "t": "block",
+                                "children": [
+                                  {
+                                    "t": "call",
+                                    "fn": "scr_map_kd_decrease",
+                                    "args": []
+                                  },
+                                  {
+                                    "t": "with",
+                                    "target": {
+                                      "t": "var",
+                                      "name": "owner_skill"
+                                    },
+                                    "body": {
+                                      "t": "block",
+                                      "children": [
+                                        {
+                                          "t": "call",
+                                          "fn": "scr_map_kd_decrease",
+                                          "args": []
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "t": "assign",
+                                    "lhs": {
+                                      "t": "var",
+                                      "name": "_is_change_kd",
+                                      "scope": "local"
+                                    },
+                                    "rhs": {
+                                      "t": "bool",
+                                      "value": true
+                                    }
+                                  },
+                                  {
+                                    "t": "break"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "t": "if",
+                        "cond": {
+                          "t": "var",
+                          "name": "_is_change_kd",
+                          "scope": "local"
+                        },
+                        "then": {
+                          "t": "block",
+                          "children": [
+                            {
+                              "t": "break"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

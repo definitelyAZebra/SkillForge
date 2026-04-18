@@ -1,0 +1,3726 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_care_blade",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onFormula",
+          "body": [
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "lhand",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "call",
+                "fn": "scr_is_weapon_type",
+                "args": [
+                  {
+                    "t": "str",
+                    "value": "sword"
+                  }
+                ]
+              },
+              "local": true
+            },
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "rhand",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "call",
+                "fn": "scr_is_right_hand_type",
+                "args": [
+                  {
+                    "t": "str",
+                    "value": "sword"
+                  }
+                ]
+              },
+              "local": true
+            },
+            {
+              "t": "call",
+              "fn": "__dsDebuggerMapClear",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "data"
+                }
+              ]
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "short_circuit",
+                "op": "||",
+                "conditions": [
+                  {
+                    "t": "var",
+                    "name": "lhand",
+                    "scope": "local"
+                  },
+                  {
+                    "t": "var",
+                    "name": "rhand",
+                    "scope": "local"
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "with",
+                    "target": {
+                      "t": "macro",
+                      "name": "o_inv_right_hand"
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "with",
+                          "target": {
+                            "t": "var",
+                            "name": "children"
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "if",
+                                "cond": {
+                                  "t": "binary",
+                                  "op": "==",
+                                  "lhs": {
+                                    "t": "var",
+                                    "name": "type"
+                                  },
+                                  "rhs": {
+                                    "t": "str",
+                                    "value": "sword"
+                                  }
+                                },
+                                "then": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "assign",
+                                      "lhs": {
+                                        "t": "var",
+                                        "name": "_durability_ration",
+                                        "scope": "local"
+                                      },
+                                      "rhs": {
+                                        "t": "binary",
+                                        "op": "/",
+                                        "lhs": {
+                                          "t": "call",
+                                          "fn": "scr_inv_atr",
+                                          "args": [
+                                            {
+                                              "t": "str",
+                                              "value": "Duration"
+                                            }
+                                          ]
+                                        },
+                                        "rhs": {
+                                          "t": "call",
+                                          "fn": "scr_inv_atr",
+                                          "args": [
+                                            {
+                                              "t": "str",
+                                              "value": "MaxDuration"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_durability_ration",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0.8
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "ds_map_add",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "data"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "Bleeding_Chance_Main"
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 7
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_durability_ration",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0.9
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "ds_map_add",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "data"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "Weapon_Damage_Main"
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 5
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_durability_ration",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0.95
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "ds_map_add",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "data"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "CRT_Main"
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 3
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "t": "with",
+                    "target": {
+                      "t": "macro",
+                      "name": "o_inv_left_hand"
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "with",
+                          "target": {
+                            "t": "var",
+                            "name": "children"
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "if",
+                                "cond": {
+                                  "t": "binary",
+                                  "op": "==",
+                                  "lhs": {
+                                    "t": "var",
+                                    "name": "type"
+                                  },
+                                  "rhs": {
+                                    "t": "str",
+                                    "value": "sword"
+                                  }
+                                },
+                                "then": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "assign",
+                                      "lhs": {
+                                        "t": "var",
+                                        "name": "_durability_ration",
+                                        "scope": "local"
+                                      },
+                                      "rhs": {
+                                        "t": "binary",
+                                        "op": "/",
+                                        "lhs": {
+                                          "t": "call",
+                                          "fn": "scr_inv_atr",
+                                          "args": [
+                                            {
+                                              "t": "str",
+                                              "value": "Duration"
+                                            }
+                                          ]
+                                        },
+                                        "rhs": {
+                                          "t": "call",
+                                          "fn": "scr_inv_atr",
+                                          "args": [
+                                            {
+                                              "t": "str",
+                                              "value": "MaxDuration"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "var",
+                      "name": "_durability_ration",
+                      "scope": "local"
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_durability_ration",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0.8
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "ds_map_add",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "data"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "Bleeding_Chance_Off"
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 7
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_durability_ration",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0.9
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "ds_map_add",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "data"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "Weapon_Damage_Off"
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 5
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_durability_ration",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0.95
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "ds_map_add",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "data"
+                                  },
+                                  {
+                                    "t": "str",
+                                    "value": "CRT_Off"
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 3
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "care_blade",
+        "weapon": "sword",
+        "unlockTier": "global.swords_tier1",
+        "branch": "Swords"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_sharpened_edge",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onAttack",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "short_circuit",
+                "op": "&&",
+                "conditions": [
+                  {
+                    "t": "var",
+                    "name": "is_open"
+                  },
+                  {
+                    "t": "call",
+                    "fn": "instance_exists",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "binary",
+                    "op": "!=",
+                    "lhs": {
+                      "t": "var",
+                      "name": "attack_result"
+                    },
+                    "rhs": {
+                      "t": "str",
+                      "value": "miss"
+                    }
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "short_circuit",
+                      "op": "||",
+                      "conditions": [
+                        {
+                          "t": "call",
+                          "fn": "scr_is_weapon_type_any_hand",
+                          "args": [
+                            {
+                              "t": "str",
+                              "value": "sword"
+                            }
+                          ]
+                        },
+                        {
+                          "t": "var",
+                          "name": "is_enemy_skill"
+                        }
+                      ]
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "call",
+                          "fn": "scr_effect_update",
+                          "args": [
+                            {
+                              "t": "macro",
+                              "name": "o_b_sharpened_edge"
+                            },
+                            {
+                              "t": "var",
+                              "name": "owner"
+                            },
+                            {
+                              "t": "num",
+                              "value": 5
+                            },
+                            {
+                              "t": "num",
+                              "value": 5
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "sharpened_edge",
+        "unlockAttrs": [
+          "STR",
+          "AGL",
+          "PRC"
+        ],
+        "unlockAttrValue": 14,
+        "unlockLevel": 16,
+        "unlockTier": "global.swords_tier3",
+        "weapon": "sword",
+        "branch": "Swords"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_gloat",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onKill",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "unary",
+                "op": "!",
+                "value": {
+                  "t": "var",
+                  "name": "is_open"
+                }
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "exit"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "hook": "onPreAttack",
+          "body": [
+            {
+              "t": "if",
+              "cond": {
+                "t": "var",
+                "name": "is_open"
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "short_circuit",
+                      "op": "||",
+                      "conditions": [
+                        {
+                          "t": "call",
+                          "fn": "scr_is_weapon_type_any_hand",
+                          "args": [
+                            {
+                              "t": "str",
+                              "value": "sword"
+                            }
+                          ]
+                        },
+                        {
+                          "t": "var",
+                          "name": "is_enemy_skill"
+                        }
+                      ]
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_crt",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "num",
+                            "value": 1.5
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_wdmg",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "num",
+                            "value": 3
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_manasteal",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "num",
+                            "value": 3
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_count",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "scr_instance_in_list",
+                            "args": [
+                              {
+                                "t": "macro",
+                                "name": "o_debuff"
+                              },
+                              {
+                                "t": "var",
+                                "name": "buffs",
+                                "left": {
+                                  "t": "var",
+                                  "name": "target"
+                                }
+                              },
+                              {
+                                "t": "bool",
+                                "value": false
+                              }
+                            ]
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_bleed_count",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "scr_instance_in_list",
+                            "args": [
+                              {
+                                "t": "macro",
+                                "name": "o_db_bleed_parent"
+                              },
+                              {
+                                "t": "var",
+                                "name": "buffs",
+                                "left": {
+                                  "t": "var",
+                                  "name": "target"
+                                }
+                              },
+                              {
+                                "t": "bool",
+                                "value": false
+                              }
+                            ]
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "compound",
+                          "op": "+",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_count",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "var",
+                            "name": "_bleed_count",
+                            "scope": "local"
+                          }
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_count",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "with",
+                                "target": {
+                                  "t": "var",
+                                  "name": "owner"
+                                },
+                                "body": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "compound",
+                                      "op": "+",
+                                      "lhs": {
+                                        "t": "var",
+                                        "name": "CRT"
+                                      },
+                                      "rhs": {
+                                        "t": "binary",
+                                        "op": "*",
+                                        "lhs": {
+                                          "t": "var",
+                                          "name": "_crt",
+                                          "scope": "local"
+                                        },
+                                        "rhs": {
+                                          "t": "var",
+                                          "name": "_count",
+                                          "scope": "local"
+                                        },
+                                        "group": true
+                                      }
+                                    },
+                                    {
+                                      "t": "compound",
+                                      "op": "+",
+                                      "lhs": {
+                                        "t": "var",
+                                        "name": "Weapon_Damage"
+                                      },
+                                      "rhs": {
+                                        "t": "binary",
+                                        "op": "*",
+                                        "lhs": {
+                                          "t": "var",
+                                          "name": "_wdmg",
+                                          "scope": "local"
+                                        },
+                                        "rhs": {
+                                          "t": "var",
+                                          "name": "_count",
+                                          "scope": "local"
+                                        },
+                                        "group": true
+                                      }
+                                    },
+                                    {
+                                      "t": "compound",
+                                      "op": "+",
+                                      "lhs": {
+                                        "t": "var",
+                                        "name": "Manasteal"
+                                      },
+                                      "rhs": {
+                                        "t": "binary",
+                                        "op": "*",
+                                        "lhs": {
+                                          "t": "var",
+                                          "name": "_manasteal",
+                                          "scope": "local"
+                                        },
+                                        "rhs": {
+                                          "t": "var",
+                                          "name": "_count",
+                                          "scope": "local"
+                                        },
+                                        "group": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "gloat",
+        "unlockAttrs": [
+          "STR",
+          "PRC",
+          "Vitality"
+        ],
+        "unlockAttrValue": 8,
+        "unlockLevel": 10,
+        "unlockTier": "global.swords_tier2",
+        "weapon": "sword",
+        "branch": "Swords"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_baptism_of_fire",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onTurnCalc",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "short_circuit",
+                "op": "&&",
+                "conditions": [
+                  {
+                    "t": "var",
+                    "name": "is_open"
+                  },
+                  {
+                    "t": "call",
+                    "fn": "instance_exists",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "call",
+                    "fn": "gml_Script___dsDebuggerMapClear",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "binary",
+                      "op": "==",
+                      "lhs": {
+                        "t": "var",
+                        "name": "save_counter"
+                      },
+                      "rhs": {
+                        "t": "num",
+                        "value": 0
+                      }
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "call",
+                          "fn": "ds_map_add",
+                          "args": [
+                            {
+                              "t": "var",
+                              "name": "data"
+                            },
+                            {
+                              "t": "str",
+                              "value": "Fire_Resistance"
+                            },
+                            {
+                              "t": "num",
+                              "value": 33
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "else": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "postfix",
+                          "op": "--",
+                          "target": {
+                            "t": "var",
+                            "name": "save_counter"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_fire_count",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_owner",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "var",
+                      "name": "owner"
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_vsn",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "var",
+                      "name": "VSN",
+                      "left": {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "var_decl",
+                    "names": [
+                      "_enemy_array"
+                    ]
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "var",
+                      "name": "is_enemy_skill"
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_enemy_array",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "gml_Script_scr_enemy_count_around",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "_vsn",
+                                "scope": "local"
+                              },
+                              {
+                                "t": "bool",
+                                "value": false
+                              },
+                              {
+                                "t": "bool",
+                                "value": false
+                              },
+                              {
+                                "t": "bool",
+                                "value": true
+                              },
+                              {
+                                "t": "var",
+                                "name": "owner"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "else": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_enemy_array",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "gml_Script_scr_enemy_count_player",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "_vsn",
+                                "scope": "local"
+                              },
+                              {
+                                "t": "bool",
+                                "value": true
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_size",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "call",
+                      "fn": "array_length",
+                      "args": [
+                        {
+                          "t": "var",
+                          "name": "_enemy_array",
+                          "scope": "local"
+                        }
+                      ]
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "for",
+                    "init": {
+                      "t": "assign",
+                      "lhs": {
+                        "t": "var",
+                        "name": "i",
+                        "scope": "local"
+                      },
+                      "rhs": {
+                        "t": "num",
+                        "value": 0
+                      },
+                      "local": true
+                    },
+                    "cond": {
+                      "t": "binary",
+                      "op": "<",
+                      "lhs": {
+                        "t": "var",
+                        "name": "i",
+                        "scope": "local"
+                      },
+                      "rhs": {
+                        "t": "var",
+                        "name": "_size",
+                        "scope": "local"
+                      }
+                    },
+                    "step": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "postfix",
+                          "op": "++",
+                          "target": {
+                            "t": "var",
+                            "name": "i",
+                            "scope": "local"
+                          }
+                        }
+                      ]
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "with",
+                          "target": {
+                            "t": "var",
+                            "name": "_enemy_array",
+                            "scope": "local",
+                            "indices": [
+                              {
+                                "t": "var",
+                                "name": "i",
+                                "scope": "local"
+                              }
+                            ]
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "if",
+                                "cond": {
+                                  "t": "binary",
+                                  "op": "<=",
+                                  "lhs": {
+                                    "t": "call",
+                                    "fn": "gml_Script_scr_tile_distance_min",
+                                    "args": [
+                                      {
+                                        "t": "var",
+                                        "name": "_owner",
+                                        "scope": "local"
+                                      },
+                                      {
+                                        "t": "var",
+                                        "name": "id"
+                                      }
+                                    ]
+                                  },
+                                  "rhs": {
+                                    "t": "num",
+                                    "value": 1
+                                  }
+                                },
+                                "then": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "postfix",
+                                      "op": "++",
+                                      "target": {
+                                        "t": "var",
+                                        "name": "_fire_count",
+                                        "scope": "local"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "with",
+                    "target": {
+                      "t": "macro",
+                      "name": "o_p_fire"
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_distance",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "gml_Script_scr_tile_distance",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "id"
+                              },
+                              {
+                                "t": "var",
+                                "name": "_owner",
+                                "scope": "local"
+                              }
+                            ]
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": "<=",
+                            "lhs": {
+                              "t": "var",
+                              "name": "_distance",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "var",
+                              "name": "_vsn",
+                              "scope": "local"
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "compound",
+                                "op": "+",
+                                "lhs": {
+                                  "t": "var",
+                                  "name": "_fire_count",
+                                  "scope": "local"
+                                },
+                                "rhs": {
+                                  "t": "binary",
+                                  "op": "+",
+                                  "lhs": {
+                                    "t": "num",
+                                    "value": 1
+                                  },
+                                  "rhs": {
+                                    "t": "binary",
+                                    "op": "<=",
+                                    "lhs": {
+                                      "t": "var",
+                                      "name": "_distance",
+                                      "scope": "local"
+                                    },
+                                    "rhs": {
+                                      "t": "num",
+                                      "value": 1
+                                    },
+                                    "group": true
+                                  },
+                                  "group": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "binary",
+                      "op": ">",
+                      "lhs": {
+                        "t": "var",
+                        "name": "_fire_count",
+                        "scope": "local"
+                      },
+                      "rhs": {
+                        "t": "num",
+                        "value": 0
+                      }
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "call",
+                          "fn": "ds_map_add",
+                          "args": [
+                            {
+                              "t": "var",
+                              "name": "data"
+                            },
+                            {
+                              "t": "str",
+                              "value": "Pyromantic_Power"
+                            },
+                            {
+                              "t": "binary",
+                              "op": "*",
+                              "lhs": {
+                                "t": "num",
+                                "value": 2.5
+                              },
+                              "rhs": {
+                                "t": "var",
+                                "name": "_fire_count",
+                                "scope": "local"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "baptism_of_fire",
+        "unlockTier": "global.pyromancy_tier1",
+        "branch": "Pyromancy"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_safe_distance",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onTurnCalc",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "call",
+              "fn": "gml_Script___dsDebuggerMapClear",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "data"
+                }
+              ]
+            },
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "_enemy_count",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "call",
+                "fn": "gml_Script_scr_enemy_count_player",
+                "args": [
+                  {
+                    "t": "num",
+                    "value": 5
+                  }
+                ]
+              },
+              "local": true
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "var",
+                "name": "_enemy_count",
+                "scope": "local"
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "call",
+                    "fn": "ds_map_add",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data"
+                      },
+                      {
+                        "t": "str",
+                        "value": "Pyromantic_Power"
+                      },
+                      {
+                        "t": "binary",
+                        "op": "*",
+                        "lhs": {
+                          "t": "num",
+                          "value": 5
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "_enemy_count",
+                          "scope": "local"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "t": "call",
+                    "fn": "ds_map_add",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data"
+                      },
+                      {
+                        "t": "str",
+                        "value": "Miracle_Chance"
+                      },
+                      {
+                        "t": "binary",
+                        "op": "*",
+                        "lhs": {
+                          "t": "num",
+                          "value": 3
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "_enemy_count",
+                          "scope": "local"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "safe_distance",
+        "unlockAttrs": [
+          "PRC",
+          "WIL"
+        ],
+        "unlockAttrValue": 14,
+        "unlockLevel": 16,
+        "unlockTier": "global.pyromancy_tier3",
+        "branch": "Pyromancy"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_pyromania",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onTurnCalc",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "short_circuit",
+                "op": "&&",
+                "conditions": [
+                  {
+                    "t": "var",
+                    "name": "is_open"
+                  },
+                  {
+                    "t": "call",
+                    "fn": "instance_exists",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "owner"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "count",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 0
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "var_decl",
+                    "names": [
+                      "_enemy_array"
+                    ]
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "var",
+                      "name": "is_enemy_skill"
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_enemy_array",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "gml_Script_scr_enemy_count_around",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "VSN",
+                                "left": {
+                                  "t": "var",
+                                  "name": "owner"
+                                }
+                              },
+                              {
+                                "t": "bool",
+                                "value": false
+                              },
+                              {
+                                "t": "bool",
+                                "value": false
+                              },
+                              {
+                                "t": "bool",
+                                "value": true
+                              },
+                              {
+                                "t": "var",
+                                "name": "owner"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "else": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_enemy_array",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "gml_Script_scr_enemy_count_player",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "VSN",
+                                "left": {
+                                  "t": "var",
+                                  "name": "owner"
+                                }
+                              },
+                              {
+                                "t": "bool",
+                                "value": true
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "_size",
+                      "scope": "local"
+                    },
+                    "rhs": {
+                      "t": "call",
+                      "fn": "array_length",
+                      "args": [
+                        {
+                          "t": "var",
+                          "name": "_enemy_array",
+                          "scope": "local"
+                        }
+                      ]
+                    },
+                    "local": true
+                  },
+                  {
+                    "t": "for",
+                    "init": {
+                      "t": "assign",
+                      "lhs": {
+                        "t": "var",
+                        "name": "i",
+                        "scope": "local"
+                      },
+                      "rhs": {
+                        "t": "num",
+                        "value": 0
+                      },
+                      "local": true
+                    },
+                    "cond": {
+                      "t": "binary",
+                      "op": "<",
+                      "lhs": {
+                        "t": "var",
+                        "name": "i",
+                        "scope": "local"
+                      },
+                      "rhs": {
+                        "t": "var",
+                        "name": "_size",
+                        "scope": "local"
+                      }
+                    },
+                    "step": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "postfix",
+                          "op": "++",
+                          "target": {
+                            "t": "var",
+                            "name": "i",
+                            "scope": "local"
+                          }
+                        }
+                      ]
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "with",
+                          "target": {
+                            "t": "var",
+                            "name": "_enemy_array",
+                            "scope": "local",
+                            "indices": [
+                              {
+                                "t": "var",
+                                "name": "i",
+                                "scope": "local"
+                              }
+                            ]
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "if",
+                                "cond": {
+                                  "t": "short_circuit",
+                                  "op": "&&",
+                                  "conditions": [
+                                    {
+                                      "t": "call",
+                                      "fn": "gml_Script_scr_instance_exists_in_list",
+                                      "args": [
+                                        {
+                                          "t": "macro",
+                                          "name": "o_db_fire"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "t": "binary",
+                                      "op": "<=",
+                                      "lhs": {
+                                        "t": "call",
+                                        "fn": "gml_Script_scr_tile_distance_min",
+                                        "args": [
+                                          {
+                                            "t": "var",
+                                            "name": "owner",
+                                            "scope": "other"
+                                          },
+                                          {
+                                            "t": "var",
+                                            "name": "id"
+                                          }
+                                        ]
+                                      },
+                                      "rhs": {
+                                        "t": "var",
+                                        "name": "VSN",
+                                        "left": {
+                                          "t": "var",
+                                          "name": "owner",
+                                          "scope": "other"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "then": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "postfix",
+                                      "op": "++",
+                                      "target": {
+                                        "t": "var",
+                                        "name": "count",
+                                        "scope": "local"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "with",
+                    "target": {
+                      "t": "var",
+                      "name": "owner"
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "binary",
+                            "op": ">",
+                            "lhs": {
+                              "t": "var",
+                              "name": "count",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "gml_Script_scr_temp_incr_atr",
+                                "args": [
+                                  {
+                                    "t": "str",
+                                    "value": "MP_Restoration"
+                                  },
+                                  {
+                                    "t": "binary",
+                                    "op": "*",
+                                    "lhs": {
+                                      "t": "num",
+                                      "value": 20
+                                    },
+                                    "rhs": {
+                                      "t": "var",
+                                      "name": "count",
+                                      "scope": "local"
+                                    }
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 1
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "id"
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "id"
+                                  }
+                                ]
+                              },
+                              {
+                                "t": "call",
+                                "fn": "gml_Script_scr_temp_incr_atr",
+                                "args": [
+                                  {
+                                    "t": "str",
+                                    "value": "Miscast_Chance"
+                                  },
+                                  {
+                                    "t": "binary",
+                                    "op": "*",
+                                    "lhs": {
+                                      "t": "num",
+                                      "value": -10
+                                    },
+                                    "rhs": {
+                                      "t": "var",
+                                      "name": "count",
+                                      "scope": "local"
+                                    }
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 1
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "id"
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "id"
+                                  }
+                                ]
+                              },
+                              {
+                                "t": "call",
+                                "fn": "gml_Script_scr_temp_incr_atr",
+                                "args": [
+                                  {
+                                    "t": "str",
+                                    "value": "Cooldown_Reduction"
+                                  },
+                                  {
+                                    "t": "binary",
+                                    "op": "*",
+                                    "lhs": {
+                                      "t": "num",
+                                      "value": -10
+                                    },
+                                    "rhs": {
+                                      "t": "var",
+                                      "name": "count",
+                                      "scope": "local"
+                                    }
+                                  },
+                                  {
+                                    "t": "num",
+                                    "value": 1
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "id"
+                                  },
+                                  {
+                                    "t": "var",
+                                    "name": "id"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "pyromania",
+        "unlockAttrs": [
+          "Vitality",
+          "WIL"
+        ],
+        "unlockAttrValue": 20,
+        "unlockLevel": 22,
+        "unlockTier": "global.pyromancy_tier4",
+        "branch": "Pyromancy"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_stamina_training",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "passiveCallback",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "call",
+                "fn": "instance_exists",
+                "args": [
+                  {
+                    "t": "var",
+                    "name": "owner"
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "short_circuit",
+                      "op": "&&",
+                      "conditions": [
+                        {
+                          "t": "var",
+                          "name": "is_open"
+                        },
+                        {
+                          "t": "short_circuit",
+                          "op": "||",
+                          "conditions": [
+                            {
+                              "t": "var",
+                              "name": "is_enemy_skill"
+                            },
+                            {
+                              "t": "call",
+                              "fn": "scr_is_weapon_type_any_hand",
+                              "args": [
+                                {
+                                  "t": "str",
+                                  "value": "sword"
+                                }
+                              ]
+                            }
+                          ],
+                          "group": true
+                        }
+                      ]
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "call",
+                          "fn": "scr_temp_effect_update",
+                          "args": [
+                            {
+                              "t": "var",
+                              "name": "object_index"
+                            },
+                            {
+                              "t": "var",
+                              "name": "owner"
+                            },
+                            {
+                              "t": "str",
+                              "value": "MP_Restoration"
+                            },
+                            {
+                              "t": "num",
+                              "value": 15
+                            },
+                            {
+                              "t": "num",
+                              "value": 5
+                            },
+                            {
+                              "t": "num",
+                              "value": 4
+                            }
+                          ]
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_skill_array",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "array_init",
+                            "elements": [
+                              {
+                                "t": "macro",
+                                "name": "o_skill_cleave"
+                              },
+                              {
+                                "t": "macro",
+                                "name": "o_skill_keeping_distance"
+                              },
+                              {
+                                "t": "macro",
+                                "name": "o_skill_advance"
+                              }
+                            ]
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_array_length",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "array_length",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "_skill_array",
+                                "scope": "local"
+                              }
+                            ]
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_skill_array",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "call",
+                            "fn": "array_shuffle",
+                            "args": [
+                              {
+                                "t": "var",
+                                "name": "_skill_array",
+                                "scope": "local"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "t": "assign",
+                          "lhs": {
+                            "t": "var",
+                            "name": "_is_change_kd",
+                            "scope": "local"
+                          },
+                          "rhs": {
+                            "t": "bool",
+                            "value": false
+                          },
+                          "local": true
+                        },
+                        {
+                          "t": "for",
+                          "init": {
+                            "t": "assign",
+                            "lhs": {
+                              "t": "var",
+                              "name": "i",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "num",
+                              "value": 0
+                            },
+                            "local": true
+                          },
+                          "cond": {
+                            "t": "binary",
+                            "op": "<",
+                            "lhs": {
+                              "t": "var",
+                              "name": "i",
+                              "scope": "local"
+                            },
+                            "rhs": {
+                              "t": "var",
+                              "name": "_array_length",
+                              "scope": "local"
+                            }
+                          },
+                          "step": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "postfix",
+                                "op": "++",
+                                "target": {
+                                  "t": "var",
+                                  "name": "i",
+                                  "scope": "local"
+                                }
+                              }
+                            ]
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "with",
+                                "target": {
+                                  "t": "var",
+                                  "name": "_skill_array",
+                                  "scope": "local",
+                                  "indices": [
+                                    {
+                                      "t": "var",
+                                      "name": "i",
+                                      "scope": "local"
+                                    }
+                                  ]
+                                },
+                                "body": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "assign",
+                                      "lhs": {
+                                        "t": "var",
+                                        "name": "_kd",
+                                        "scope": "local"
+                                      },
+                                      "rhs": {
+                                        "t": "call",
+                                        "fn": "scr_get_value_Dmap",
+                                        "args": [
+                                          {
+                                            "t": "var",
+                                            "name": "skill"
+                                          },
+                                          {
+                                            "t": "str",
+                                            "value": "KD"
+                                          }
+                                        ]
+                                      },
+                                      "local": true
+                                    },
+                                    {
+                                      "t": "if",
+                                      "cond": {
+                                        "t": "binary",
+                                        "op": ">",
+                                        "lhs": {
+                                          "t": "var",
+                                          "name": "_kd",
+                                          "scope": "local"
+                                        },
+                                        "rhs": {
+                                          "t": "num",
+                                          "value": 0
+                                        }
+                                      },
+                                      "then": {
+                                        "t": "block",
+                                        "children": [
+                                          {
+                                            "t": "call",
+                                            "fn": "scr_map_kd_decrease",
+                                            "args": []
+                                          },
+                                          {
+                                            "t": "with",
+                                            "target": {
+                                              "t": "var",
+                                              "name": "owner_skill"
+                                            },
+                                            "body": {
+                                              "t": "block",
+                                              "children": [
+                                                {
+                                                  "t": "call",
+                                                  "fn": "scr_map_kd_decrease",
+                                                  "args": []
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "t": "assign",
+                                            "lhs": {
+                                              "t": "var",
+                                              "name": "_is_change_kd",
+                                              "scope": "local"
+                                            },
+                                            "rhs": {
+                                              "t": "bool",
+                                              "value": true
+                                            }
+                                          },
+                                          {
+                                            "t": "break"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "t": "if",
+                                "cond": {
+                                  "t": "var",
+                                  "name": "_is_change_kd",
+                                  "scope": "local"
+                                },
+                                "then": {
+                                  "t": "block",
+                                  "children": [
+                                    {
+                                      "t": "break"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "stamina_training",
+        "unlockAttrs": [
+          "AGL",
+          "Vitality"
+        ],
+        "unlockAttrValue": 8,
+        "unlockLevel": 10,
+        "unlockTier": "global.swords_tier2",
+        "weapon": "sword",
+        "addTurn": 0,
+        "branch": "Swords"
+      }
+    },
+    {
+      "kind": "passive",
+      "objectName": "o_pass_skill_excess_heat",
+      "parent": "o_skill_passive",
+      "handlers": [
+        {
+          "hook": "onTurnCalc",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "is_next_turn"
+              },
+              "rhs": {
+                "t": "bool",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "skillAtr": "excess_heat",
+        "unlockAttrs": [
+          "Vitality",
+          "WIL"
+        ],
+        "unlockAttrValue": 20,
+        "unlockLevel": 22,
+        "unlockTier": "global.pyromancy_tier4",
+        "branch": "Pyromancy"
+      }
+    },
+    {
+      "kind": "buff",
+      "objectName": "o_b_sharpened_edge",
+      "parent": "o_buff",
+      "handlers": [
+        {
+          "hook": "onCreate",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "call",
+              "fn": "ds_map_add",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "data"
+                },
+                {
+                  "t": "str",
+                  "value": "Bleeding_Chance"
+                },
+                {
+                  "t": "num",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "t": "call",
+              "fn": "ds_map_add",
+              "args": [
+                {
+                  "t": "var",
+                  "name": "data"
+                },
+                {
+                  "t": "str",
+                  "value": "Armor_Piercing"
+                },
+                {
+                  "t": "num",
+                  "value": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hook": "onTick",
+          "body": []
+        }
+      ],
+      "meta": {
+        "buffPreAtr": [
+          {
+            "name": "Bleeding_Chance",
+            "value": {
+              "t": "num",
+              "value": 6
+            }
+          },
+          {
+            "name": "Armor_Piercing",
+            "value": {
+              "t": "num",
+              "value": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "buff",
+      "objectName": "o_b_fencer_stance",
+      "parent": "o_buff",
+      "handlers": [
+        {
+          "hook": "onCallback",
+          "body": [
+            {
+              "t": "postfix",
+              "op": "++",
+              "target": {
+                "t": "var",
+                "name": "stage"
+              }
+            },
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            }
+          ]
+        },
+        {
+          "hook": "statRecalc",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "with",
+              "target": {
+                "t": "var",
+                "name": "target"
+              },
+              "body": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "call",
+                    "fn": "ds_map_replace",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data",
+                        "scope": "other"
+                      },
+                      {
+                        "t": "str",
+                        "value": "PRR"
+                      },
+                      {
+                        "t": "binary",
+                        "op": "*",
+                        "lhs": {
+                          "t": "num",
+                          "value": 5
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "stage",
+                          "scope": "other"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "t": "call",
+                    "fn": "ds_map_replace",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data",
+                        "scope": "other"
+                      },
+                      {
+                        "t": "str",
+                        "value": "CTA"
+                      },
+                      {
+                        "t": "binary",
+                        "op": "*",
+                        "lhs": {
+                          "t": "num",
+                          "value": 5
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "stage",
+                          "scope": "other"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "t": "call",
+                    "fn": "ds_map_replace",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data",
+                        "scope": "other"
+                      },
+                      {
+                        "t": "str",
+                        "value": "EVS"
+                      },
+                      {
+                        "t": "binary",
+                        "op": "*",
+                        "lhs": {
+                          "t": "num",
+                          "value": 5
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "stage",
+                          "scope": "other"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "t": "call",
+                    "fn": "ds_map_replace",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "data",
+                        "scope": "other"
+                      },
+                      {
+                        "t": "str",
+                        "value": "Bleeding_Chance"
+                      },
+                      {
+                        "t": "binary",
+                        "op": "*",
+                        "lhs": {
+                          "t": "num",
+                          "value": 8
+                        },
+                        "rhs": {
+                          "t": "var",
+                          "name": "stage",
+                          "scope": "other"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "hook": "onPreAttack",
+          "body": [
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "with",
+              "target": {
+                "t": "var",
+                "name": "owner"
+              },
+              "body": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "call",
+                    "fn": "scr_guiAnimation_ext",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "x"
+                      },
+                      {
+                        "t": "var",
+                        "name": "y"
+                      },
+                      {
+                        "t": "macro",
+                        "name": "s_FencersStance"
+                      },
+                      {
+                        "t": "num",
+                        "value": 1
+                      },
+                      {
+                        "t": "num",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "hook": "onCreate",
+          "body": [
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "stage"
+              },
+              "rhs": {
+                "t": "num",
+                "value": 1
+              }
+            },
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "unary",
+                "op": "!",
+                "value": {
+                  "t": "var",
+                  "name": "is_load"
+                }
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "macro_call",
+                    "macro": "triggerPassive",
+                    "args": {
+                      "passive": {
+                        "t": "macro",
+                        "name": "o_pass_skill_stamina_training"
+                      }
+                    }
+                  },
+                  {
+                    "t": "call",
+                    "fn": "event_user",
+                    "args": [
+                      {
+                        "t": "num",
+                        "value": 11
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "buffPreAtr": [
+          {
+            "name": "stack",
+            "value": {
+              "t": "num",
+              "value": 0
+            }
+          },
+          {
+            "name": "stage",
+            "value": {
+              "t": "num",
+              "value": 1
+            }
+          },
+          {
+            "name": "max_stage",
+            "value": {
+              "t": "num",
+              "value": 4
+            }
+          },
+          {
+            "name": "image_speed",
+            "value": {
+              "t": "num",
+              "value": 0
+            }
+          },
+          {
+            "name": "delay",
+            "value": {
+              "t": "var",
+              "name": "duration"
+            }
+          }
+        ],
+        "buffPostAtr": [
+          {
+            "name": "max_duration",
+            "value": {
+              "t": "num",
+              "value": 10
+            }
+          },
+          {
+            "name": "buff_snd",
+            "value": {
+              "t": "num",
+              "value": 1197
+            }
+          },
+          {
+            "name": "weapon",
+            "value": {
+              "t": "str",
+              "value": "sword"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "birth",
+      "objectName": "o_cut_wave_birth",
+      "parent": "o_spellbirth",
+      "handlers": [
+        {
+          "hook": "onSpawn",
+          "body": [
+            {
+              "t": "if",
+              "cond": {
+                "t": "unary",
+                "op": "!",
+                "value": {
+                  "t": "var",
+                  "name": "is_execute"
+                }
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "macro_call",
+                    "macro": "triggerBuff",
+                    "args": {
+                      "buff": {
+                        "t": "macro",
+                        "name": "o_b_fencer_stance"
+                      }
+                    }
+                  },
+                  {
+                    "t": "macro_call",
+                    "macro": "triggerPassive",
+                    "args": {
+                      "passive": {
+                        "t": "macro",
+                        "name": "o_pass_skill_stamina_training"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "t": "call",
+              "fn": "event_inherited",
+              "args": []
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "spellInitCalls": [
+          "scr_light_off"
+        ],
+        "spellAssigns": [
+          {
+            "name": "is_flying",
+            "value": {
+              "t": "bool",
+              "value": true
+            }
+          },
+          {
+            "name": "spell",
+            "value": {
+              "t": "num",
+              "value": 5301
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "shell",
+      "objectName": "o_cut_wave",
+      "parent": "o_shell_damage",
+      "handlers": [
+        {
+          "hook": "onHit",
+          "body": [
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "_cta",
+                "scope": "local"
+              },
+              "rhs": {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 0.75
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "PRC",
+                  "left": {
+                    "t": "var",
+                    "name": "owner"
+                  }
+                }
+              },
+              "local": true
+            },
+            {
+              "t": "macro_call",
+              "macro": "projectileAttack",
+              "args": {
+                "weaponType": {
+                  "t": "str",
+                  "value": "sword"
+                },
+                "atrCalcCombat": {
+                  "t": "bool",
+                  "value": true
+                }
+              },
+              "children": [
+                {
+                  "t": "if",
+                  "cond": {
+                    "t": "binary",
+                    "op": "!=",
+                    "lhs": {
+                      "t": "var",
+                      "name": "attack_result"
+                    },
+                    "rhs": {
+                      "t": "str",
+                      "value": "miss"
+                    }
+                  },
+                  "then": {
+                    "t": "block",
+                    "children": [
+                      {
+                        "t": "macro_call",
+                        "macro": "tempEffectSelf",
+                        "args": {
+                          "stat": {
+                            "t": "str",
+                            "value": "CTA"
+                          },
+                          "value": {
+                            "t": "var",
+                            "name": "_cta",
+                            "scope": "local"
+                          },
+                          "duration": {
+                            "t": "num",
+                            "value": 5
+                          },
+                          "stacks": {
+                            "t": "num",
+                            "value": 3
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "macro_call",
+              "macro": "createImpact",
+              "args": {}
+            },
+            {
+              "t": "macro_call",
+              "macro": "hitDisplacement",
+              "args": {
+                "amount": {
+                  "t": "num",
+                  "value": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "hook": "onCreate",
+          "body": [
+            {
+              "t": "if",
+              "cond": {
+                "t": "call",
+                "fn": "is_player",
+                "args": [
+                  {
+                    "t": "var",
+                    "name": "owner"
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "call",
+                    "fn": "scr_allturn",
+                    "args": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "isWeaponAttack": true,
+        "spellInitCalls": [
+          "scr_damage_init",
+          "scr_light_off",
+          "scr_set_lt"
+        ],
+        "spellAudioChoose": [
+          {
+            "t": "macro",
+            "name": "snd_skill_sword_cleave_1"
+          },
+          {
+            "t": "macro",
+            "name": "snd_skill_sword_cleave_2"
+          }
+        ],
+        "spellAssigns": [
+          {
+            "name": "is_execute",
+            "value": {
+              "t": "bool",
+              "value": false
+            }
+          },
+          {
+            "name": "cast_frame",
+            "value": {
+              "t": "num",
+              "value": 3
+            }
+          },
+          {
+            "name": "speed",
+            "value": {
+              "t": "num",
+              "value": 0
+            }
+          },
+          {
+            "name": "image_speed",
+            "value": {
+              "t": "num",
+              "value": 1
+            }
+          },
+          {
+            "name": "image_xscale",
+            "value": {
+              "t": "num",
+              "value": 0
+            }
+          },
+          {
+            "name": "destroy_on_cast_frame",
+            "value": {
+              "t": "bool",
+              "value": false
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "t": "str",
+              "value": "sword"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "target",
+      "objectName": "o_advance",
+      "parent": "o_target_spell",
+      "handlers": [
+        {
+          "hook": "onHit",
+          "body": [
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "turn_count"
+              },
+              "rhs": {
+                "t": "call",
+                "fn": "scr_tile_distance_min",
+                "args": [
+                  {
+                    "t": "var",
+                    "name": "owner"
+                  },
+                  {
+                    "t": "var",
+                    "name": "target"
+                  }
+                ]
+              }
+            },
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "xx"
+              },
+              "rhs": {
+                "t": "call",
+                "fn": "scr_round_cell",
+                "args": [
+                  {
+                    "t": "var",
+                    "name": "x",
+                    "left": {
+                      "t": "var",
+                      "name": "owner"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "t": "assign",
+              "lhs": {
+                "t": "var",
+                "name": "yy"
+              },
+              "rhs": {
+                "t": "call",
+                "fn": "scr_round_cell",
+                "args": [
+                  {
+                    "t": "var",
+                    "name": "y",
+                    "left": {
+                      "t": "var",
+                      "name": "owner"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "t": "if",
+              "cond": {
+                "t": "short_circuit",
+                "op": "&&",
+                "conditions": [
+                  {
+                    "t": "binary",
+                    "op": ">",
+                    "lhs": {
+                      "t": "var",
+                      "name": "turn_count"
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "t": "call",
+                    "fn": "ds_list_empty",
+                    "args": [
+                      {
+                        "t": "var",
+                        "name": "lock_turn",
+                        "left": {
+                          "t": "var",
+                          "name": "owner"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "with",
+                    "target": {
+                      "t": "var",
+                      "name": "owner"
+                    },
+                    "body": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "call",
+                          "fn": "scr_movementDust",
+                          "args": []
+                        },
+                        {
+                          "t": "if",
+                          "cond": {
+                            "t": "unary",
+                            "op": "!",
+                            "value": {
+                              "t": "call",
+                              "fn": "scr_one_path_move",
+                              "args": [
+                                {
+                                  "t": "var",
+                                  "name": "target",
+                                  "scope": "other"
+                                },
+                                {
+                                  "t": "bool",
+                                  "value": true
+                                },
+                                {
+                                  "t": "var",
+                                  "name": "id"
+                                }
+                              ]
+                            }
+                          },
+                          "then": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "instance_destroy",
+                                "args": [
+                                  {
+                                    "t": "var",
+                                    "name": "id",
+                                    "scope": "other"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "assign",
+                    "lhs": {
+                      "t": "var",
+                      "name": "alarm",
+                      "indices": [
+                        {
+                          "t": "num",
+                          "value": 0
+                        }
+                      ]
+                    },
+                    "rhs": {
+                      "t": "num",
+                      "value": 2
+                    }
+                  }
+                ]
+              },
+              "else": {
+                "t": "block",
+                "children": [
+                  {
+                    "t": "macro_call",
+                    "macro": "triggerPassive",
+                    "args": {
+                      "passive": {
+                        "t": "macro",
+                        "name": "o_pass_skill_stamina_training"
+                      }
+                    }
+                  },
+                  {
+                    "t": "macro_call",
+                    "macro": "triggerBuff",
+                    "args": {
+                      "buff": {
+                        "t": "macro",
+                        "name": "o_b_fencer_stance"
+                      }
+                    }
+                  },
+                  {
+                    "t": "macro_call",
+                    "macro": "meleeStrike",
+                    "args": {
+                      "attackStyle": {
+                        "t": "str",
+                        "value": "sword"
+                      },
+                      "hitVfx": {
+                        "t": "macro",
+                        "name": "o_hit_advance"
+                      },
+                      "onHitEffects": [
+                        {
+                          "stat": {
+                            "t": "str",
+                            "value": "Bleeding_Resistance"
+                          },
+                          "value": {
+                            "t": "binary",
+                            "op": "*",
+                            "lhs": {
+                              "t": "num",
+                              "value": 1.5
+                            },
+                            "rhs": {
+                              "t": "var",
+                              "name": "AGL",
+                              "left": {
+                                "t": "var",
+                                "name": "owner"
+                              }
+                            }
+                          },
+                          "duration": {
+                            "t": "num",
+                            "value": 5
+                          },
+                          "stacks": {
+                            "t": "num",
+                            "value": 1
+                          }
+                        },
+                        {
+                          "stat": {
+                            "t": "str",
+                            "value": "Damage_Received"
+                          },
+                          "value": {
+                            "t": "var",
+                            "name": "PRC",
+                            "left": {
+                              "t": "var",
+                              "name": "owner"
+                            }
+                          },
+                          "duration": {
+                            "t": "num",
+                            "value": 5
+                          },
+                          "stacks": {
+                            "t": "num",
+                            "value": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "if",
+                    "cond": {
+                      "t": "call",
+                      "fn": "is_player",
+                      "args": [
+                        {
+                          "t": "var",
+                          "name": "owner"
+                        }
+                      ]
+                    },
+                    "then": {
+                      "t": "block",
+                      "children": [
+                        {
+                          "t": "with",
+                          "target": {
+                            "t": "macro",
+                            "name": "o_player"
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "event_user",
+                                "args": [
+                                  {
+                                    "t": "num",
+                                    "value": 5
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "t": "with",
+                          "target": {
+                            "t": "macro",
+                            "name": "o_fogrender"
+                          },
+                          "body": {
+                            "t": "block",
+                            "children": [
+                              {
+                                "t": "call",
+                                "fn": "event_user",
+                                "args": [
+                                  {
+                                    "t": "num",
+                                    "value": 2
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "t": "call",
+                    "fn": "event_inherited",
+                    "args": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "isWeaponAttack": true,
+        "spellAssigns": [
+          {
+            "name": "turn_count",
+            "value": {
+              "t": "num",
+              "value": 1
+            }
+          },
+          {
+            "name": "xx",
+            "value": {
+              "t": "var",
+              "name": "x"
+            }
+          },
+          {
+            "name": "yy",
+            "value": {
+              "t": "var",
+              "name": "y"
+            }
+          },
+          {
+            "name": "category",
+            "value": {
+              "t": "str",
+              "value": "weapon"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "t": "str",
+              "value": "sword"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "objectName": "o_skill_advance",
+      "parent": "o_skill_swords",
+      "meta": {
+        "spriteTag": "s_advancecast_",
+        "skillName": "Advance",
+        "mainSpell": "o_advance",
+        "attributes": [
+          "STR",
+          "AGL",
+          "PRC"
+        ],
+        "legacySkillAtr": 81,
+        "filter": "scr_line_filter",
+        "deleteOnLine": true,
+        "targetGroup": "o_enemy",
+        "clickSnd": "snd_sword_preparation_cast",
+        "unlockAttrs": [
+          "STR",
+          "AGL",
+          "PRC"
+        ],
+        "unlockAttrValue": 14,
+        "unlockLevel": 16,
+        "unlockTier": "global.swords_tier3",
+        "branch": "Swords"
+      },
+      "handlers": []
+    },
+    {
+      "kind": "skill",
+      "objectName": "o_skill_cleave",
+      "parent": "o_skill_swords",
+      "meta": {
+        "spriteTag": "s_cleavecast_",
+        "skillName": "Cleave",
+        "mainSpell": "o_cut_wave",
+        "attributes": [
+          "STR",
+          "AGL",
+          "PRC"
+        ],
+        "legacySkillAtr": 79,
+        "clickSnd": "snd_sword_preparation_cast",
+        "unlockTier": "global.swords_tier1",
+        "branch": "Swords"
+      },
+      "handlers": []
+    },
+    {
+      "kind": "skill",
+      "objectName": "o_skill_fencer_stance",
+      "parent": "o_skill_swords",
+      "meta": {
+        "skillName": "Fencer_Stance",
+        "mainSpell": "o_cut_wave",
+        "legacySkillAtr": 82,
+        "clickSnd": "snd_sword_preparation_cast",
+        "unlockAttrs": [
+          "STR",
+          "AGL",
+          "PRC"
+        ],
+        "unlockAttrValue": 8,
+        "unlockLevel": 10,
+        "unlockTier": "global.swords_tier2",
+        "branch": "Swords"
+      },
+      "handlers": []
+    },
+    {
+      "kind": "skill",
+      "objectName": "o_skill_keeping_distance",
+      "parent": "o_skill_swords",
+      "meta": {
+        "spriteTag": "s_keepdistance_",
+        "skillName": "Keeping_Distance",
+        "mainSpell": "o_cut_wave",
+        "attributes": [
+          "STR",
+          "AGL",
+          "PRC"
+        ],
+        "legacySkillAtr": 80,
+        "filter": "scr_path_filter",
+        "clickSnd": "snd_sword_preparation_cast",
+        "unlockTier": "global.swords_tier1",
+        "branch": "Swords"
+      },
+      "handlers": []
+    }
+  ],
+  "skillTrees": [
+    {
+      "id": "sword",
+      "displayText": "Swords",
+      "metacategory": "weapon",
+      "nodes": [
+        {
+          "skillKey": "Cleave",
+          "object": "o_skill_cleave_ico",
+          "x": 31,
+          "y": 55
+        },
+        {
+          "skillKey": "care_blade",
+          "object": "o_pass_skill_care_blade",
+          "x": 81,
+          "y": 55
+        },
+        {
+          "skillKey": "Keeping_Distance",
+          "object": "o_skill_keeping_distance_ico",
+          "x": 131,
+          "y": 55
+        },
+        {
+          "skillKey": "gloat",
+          "object": "o_pass_skill_gloat",
+          "x": 31,
+          "y": 128
+        },
+        {
+          "skillKey": "Fencer_Stance",
+          "object": "o_skill_fencer_stance_ico",
+          "x": 81,
+          "y": 128
+        },
+        {
+          "skillKey": "stamina_training",
+          "object": "o_pass_skill_stamina_training",
+          "x": 131,
+          "y": 128
+        },
+        {
+          "skillKey": "sharpened_edge",
+          "object": "o_pass_skill_sharpened_edge",
+          "x": 56,
+          "y": 201
+        },
+        {
+          "skillKey": "Advance",
+          "object": "o_skill_advance_ico",
+          "x": 107,
+          "y": 201
+        }
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 3,
+          "kind": "and"
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "kind": "and"
+        },
+        {
+          "from": 2,
+          "to": 5,
+          "kind": "and"
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "kind": "and"
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "kind": "and"
+        },
+        {
+          "from": 4,
+          "to": 7,
+          "kind": "and"
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "kind": "and"
+        }
+      ],
+      "tiers": [
+        {
+          "name": "swords_tier1",
+          "displayName": "Swords",
+          "skills": [
+            "o_skill_cleave_ico",
+            "o_pass_skill_care_blade",
+            "o_skill_keeping_distance_ico"
+          ]
+        },
+        {
+          "name": "swords_tier2",
+          "displayName": "Swords",
+          "skills": [
+            "o_skill_fencer_stance_ico",
+            "o_pass_skill_gloat",
+            "o_pass_skill_stamina_training"
+          ]
+        },
+        {
+          "name": "swords_tier3",
+          "displayName": "Swords",
+          "skills": [
+            "o_skill_advance_ico",
+            "o_pass_skill_sharpened_edge"
+          ]
+        }
+      ]
+    }
+  ]
+}

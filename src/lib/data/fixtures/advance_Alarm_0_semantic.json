@@ -1,0 +1,81 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "macro_call",
+      "macro": "chargeHandler",
+      "args": {
+        "stepDelay": 2
+      },
+      "children": [
+        {
+          "t": "macro_call",
+          "macro": "triggerPassive",
+          "args": { "passive": 6377 }
+        },
+        {
+          "t": "macro_call",
+          "macro": "triggerBuff",
+          "args": { "buff": 6009 }
+        },
+        {
+          "t": "macro_call",
+          "macro": "skillAttack",
+          "args": { "weaponType": "sword" }
+        },
+        {
+          "t": "macro_call",
+          "macro": "hitVfx",
+          "args": { "vfxObjectId": 5618 }
+        },
+        {
+          "t": "if",
+          "cond": {
+            "t": "binary",
+            "op": "&&",
+            "lhs": { "t": "local_var", "name": "hit" },
+            "rhs": { "t": "var", "name": "is_deal_damage" }
+          },
+          "then": {
+            "t": "block",
+            "children": [
+              {
+                "t": "macro_call",
+                "macro": "tempEffect",
+                "args": {
+                  "stat": "Bleeding_Resistance",
+                  "value": {
+                    "t": "binary",
+                    "op": "*",
+                    "lhs": { "t": "num", "value": 1.5 },
+                    "rhs": {
+                      "t": "var",
+                      "name": "AGL",
+                      "left": { "t": "var", "name": "owner" }
+                    }
+                  },
+                  "duration": 5,
+                  "stacks": 1
+                }
+              },
+              {
+                "t": "macro_call",
+                "macro": "tempEffect",
+                "args": {
+                  "stat": "Damage_Received",
+                  "value": {
+                    "t": "var",
+                    "name": "PRC",
+                    "left": { "t": "var", "name": "owner" }
+                  },
+                  "duration": 5,
+                  "stacks": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "if",
+      "cond": {
+        "t": "call",
+        "fn": "is_player",
+        "args": [
+          {
+            "t": "var",
+            "name": "owner"
+          }
+        ]
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "scr_allturn",
+            "args": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -31,6 +31,7 @@ export type GmlStmt =
   | GmlVarDecl
   | GmlVarBlock
   | GmlRaw
+  | GmlMacroCall
   // An expression used as a statement (e.g., bare function call)
   | GmlExpr;
 
@@ -148,11 +149,27 @@ export interface GmlVarBlock {
   readonly t: "var_block";
 }
 
+/**
+ * Macro call — a semantic building block that expands into raw GML AST at codegen time.
+ * This is the primary editing unit in the block-view editor.
+ * Users see localized labels + form fields, not raw GML.
+ */
+export interface GmlMacroCall {
+  readonly t: "macro_call";
+  /** Macro id from the registry (e.g. "guardBothExist", "meleeAttackBlock"). */
+  readonly macro: string;
+  /** Macro parameters as key-value pairs. Values are typed per the macro's param schema. */
+  readonly args: Readonly<Record<string, unknown>>;
+  /** Child statements for container macros (e.g. guardBothExist wraps a body). */
+  readonly children?: readonly GmlStmt[];
+}
+
 // ═══════════════════════════════════════════════════════════════
 // Expressions
 // ═══════════════════════════════════════════════════════════════
 
 export type GmlExpr =
+  | GmlHole
   | GmlNum
   | GmlStr
   | GmlBool
@@ -170,7 +187,13 @@ export type GmlExpr =
   | GmlMacro
   | GmlEnum
   | GmlArrayInit
+  | GmlFnRef
   | GmlRawExpr;
+
+/** Structural hole — unfilled expression slot. */
+export interface GmlHole {
+  readonly t: "hole";
+}
 
 export interface GmlNum {
   readonly t: "num";
@@ -305,6 +328,12 @@ export interface GmlArrayInit {
   readonly group?: true;
 }
 
+export interface GmlFnRef {
+  readonly t: "fn_ref";
+  readonly name: string;
+  readonly group?: true;
+}
+
 /** Raw GML expression string pass-through (escape hatch) */
 export interface GmlRawExpr {
   readonly t: "raw_expr";
@@ -316,7 +345,10 @@ export interface GmlRawExpr {
 // Builder helpers — terse constructors for building AST in verbs
 // ═══════════════════════════════════════════════════════════════
 
+export const HOLE: GmlHole = { t: "hole" } as const;
+
 export const g = {
+  hole: (): GmlHole => HOLE,
   block: (children: GmlStmt[]): GmlBlock => ({ t: "block", children }),
 
   // Literals

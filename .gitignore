@@ -22,3 +22,7 @@ static/fonts/
 # Generated files
 e2e_test_inject.csx
 analysis/
+
+# Temp investigation files
+_*.txt
+_*.py

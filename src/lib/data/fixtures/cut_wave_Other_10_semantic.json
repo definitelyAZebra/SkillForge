@@ -1,0 +1,57 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "assign",
+      "lhs": { "t": "local_var", "name": "_cta" },
+      "rhs": {
+        "t": "binary",
+        "op": "*",
+        "lhs": { "t": "num", "value": 0.75 },
+        "rhs": { "t": "var", "name": "PRC", "left": { "t": "var", "name": "owner" } }
+      },
+      "local": true
+    },
+    {
+      "t": "macro_call",
+      "macro": "projectileAttack",
+      "args": { "weaponType": "sword" },
+      "children": [
+        {
+          "t": "if",
+          "cond": {
+            "t": "binary",
+            "op": "!=",
+            "lhs": { "t": "var", "name": "attack_result" },
+            "rhs": { "t": "str", "value": "miss" }
+          },
+          "then": {
+            "t": "block",
+            "children": [
+              {
+                "t": "macro_call",
+                "macro": "tempEffectSelf",
+                "args": {
+                  "stat": "CTA",
+                  "value": { "t": "local_var", "name": "_cta" },
+                  "duration": 5,
+                  "stacks": 3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t": "macro_call",
+      "macro": "combatImpact",
+      "args": {}
+    },
+    {
+      "t": "macro_call",
+      "macro": "hitDisplacement",
+      "args": { "amount": 100 }
+    }
+  ]
+}

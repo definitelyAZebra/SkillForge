@@ -1,0 +1,61 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "assign",
+      "lhs": {
+        "t": "var",
+        "name": "stage"
+      },
+      "rhs": {
+        "t": "num",
+        "value": 1
+      }
+    },
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "if",
+      "cond": {
+        "t": "unary",
+        "op": "!",
+        "value": {
+          "t": "var",
+          "name": "is_load"
+        }
+      },
+      "then": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "scr_skill_call_passive",
+            "args": [
+              {
+                "t": "num",
+                "value": 6377
+              },
+              {
+                "t": "var",
+                "name": "owner"
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "event_user",
+            "args": [
+              {
+                "t": "num",
+                "value": 11
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

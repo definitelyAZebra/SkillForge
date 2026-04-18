@@ -1,0 +1,134 @@
+{
+  "t": "block",
+  "children": [
+    {
+      "t": "call",
+      "fn": "event_inherited",
+      "args": []
+    },
+    {
+      "t": "with",
+      "target": {
+        "t": "var",
+        "name": "target"
+      },
+      "body": {
+        "t": "block",
+        "children": [
+          {
+            "t": "call",
+            "fn": "ds_map_replace",
+            "args": [
+              {
+                "t": "var",
+                "name": "data",
+                "scope": "other"
+              },
+              {
+                "t": "str",
+                "value": "PRR"
+              },
+              {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 5
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "stage",
+                  "scope": "other"
+                }
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "ds_map_replace",
+            "args": [
+              {
+                "t": "var",
+                "name": "data",
+                "scope": "other"
+              },
+              {
+                "t": "str",
+                "value": "CTA"
+              },
+              {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 5
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "stage",
+                  "scope": "other"
+                }
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "ds_map_replace",
+            "args": [
+              {
+                "t": "var",
+                "name": "data",
+                "scope": "other"
+              },
+              {
+                "t": "str",
+                "value": "EVS"
+              },
+              {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 5
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "stage",
+                  "scope": "other"
+                }
+              }
+            ]
+          },
+          {
+            "t": "call",
+            "fn": "ds_map_replace",
+            "args": [
+              {
+                "t": "var",
+                "name": "data",
+                "scope": "other"
+              },
+              {
+                "t": "str",
+                "value": "Bleeding_Chance"
+              },
+              {
+                "t": "binary",
+                "op": "*",
+                "lhs": {
+                  "t": "num",
+                  "value": 8
+                },
+                "rhs": {
+                  "t": "var",
+                  "name": "stage",
+                  "scope": "other"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

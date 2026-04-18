@@ -10,7 +10,9 @@ import type {
   GmlBlock,
   GmlCall,
   GmlVar,
+  GmlMacroCall,
 } from "./gml-ast";
+import { getMacroDef } from "$lib/macros/registry";
 
 // ─── Public API ──────────────────────────────────────────────
 
@@ -179,6 +181,21 @@ function printStmt(stmt: GmlStmt, indent: number, lines: string[]): void {
       // BlockLocalVarDeclNode — usually already handled by assign with local flag
       break;
 
+    case "macro_call": {
+      // Expand macro_call via registry, then print the expanded stmts
+      const mc = stmt as GmlMacroCall;
+      const def = getMacroDef(mc.macro);
+      if (def) {
+        const expanded = def.expand(mc.args as Record<string, any>, mc.children as GmlStmt[] | undefined);
+        for (const s of expanded) {
+          printStmt(s, indent, lines);
+        }
+      } else {
+        lines.push(`${pad}// unknown macro: ${mc.macro}`);
+      }
+      break;
+    }
+
     case "raw":
       // Raw GML pass-through: each line gets indented
       for (const line of stmt.code.split("\n")) {
@@ -278,8 +295,12 @@ function printExprInner(expr: GmlExpr): string {
       return `${expr.enum}.${expr.value}`;
     case "array_init":
       return `[${expr.elements.map((e) => printExpr(e)).join(", ")}]`;
+    case "fn_ref":
+      return expr.name;
     case "raw_expr":
       return expr.code;
+    case "hole":
+      return "/* ??? */";
     default: {
       const _: never = expr;
       return `/* unknown: ${(expr as { t: string }).t} */`;
